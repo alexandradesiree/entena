@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Entrena tu Mente · 6 meses</title>
+<style>
+:root{
+  --fondo:#F4F8F7; --tarjeta:#FFFFFF; --tinta:#16323A; --tinta2:#5B7078;
+  --primario:#6C4CF1; --primario-suave:#EFEAFE;
+  --ok:#1F9D6B; --ok-suave:#E4F5EE;
+  --error:#D6455D; --error-suave:#FCE9ED;
+  --ambar:#F5B942; --borde:#E3ECEA; --radio:18px;
+  --mate:#2E9E8F; --verbal:#6C4CF1; --crea:#E0663C; --lect:#3D7BD9;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{background:var(--fondo);color:var(--tinta);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.55;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 48px;}
+h1,h2,h3,.chip,.btn,.badge{font-family:ui-rounded,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;}
+h1{font-size:25px;margin:8px 0 2px;letter-spacing:-.02em;}
+h2{font-size:20px;margin:0 0 8px;}
+.sub{color:var(--tinta2);font-size:15px;margin:0 0 16px;}
+.panel{background:var(--tarjeta);border:1px solid var(--borde);border-radius:var(--radio);padding:18px;margin-bottom:14px;}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--primario);margin-bottom:6px;}
+.btn{display:block;width:100%;border:none;border-radius:14px;padding:14px;font-size:17px;font-weight:700;cursor:pointer;margin-top:12px;font-family:inherit;}
+.btn.prim{background:var(--primario);color:#fff;}
+.btn.sec{background:var(--primario-suave);color:var(--primario);}
+.btn.fantasma{background:transparent;color:var(--tinta2);font-weight:600;font-size:15px;}
+.btn.mini{width:auto;display:inline-block;padding:8px 14px;font-size:14px;margin:6px 6px 0 0;}
+.btn:active{transform:scale(.985);}
+.btn:disabled{opacity:.4;}
+.fila{display:flex;gap:10px;}
+.fila .btn{flex:1;}
+.volver{background:none;border:none;color:var(--primario);font-size:16px;font-weight:700;padding:6px 0;cursor:pointer;font-family:inherit;}
+.opcion{display:block;width:100%;text-align:left;margin-bottom:10px;background:var(--tarjeta);
+  border:1.5px solid var(--borde);border-radius:14px;padding:13px 14px;font-size:16.5px;line-height:1.45;color:var(--tinta);cursor:pointer;font-family:inherit;}
+.opcion.correcta{border-color:var(--ok);background:var(--ok-suave);}
+.opcion.incorrecta{border-color:var(--error);background:var(--error-suave);}
+.opcion.apagada{opacity:.55;pointer-events:none;}
+.feedback{border-radius:14px;padding:14px;margin-top:6px;font-size:15.5px;}
+.feedback.bien{background:var(--ok-suave);border:1px solid #BFE6D6;}
+.feedback.mal{background:var(--error-suave);border:1px solid #F2C4CE;}
+.feedback.info{background:#EEF4FD;border:1px solid #CBDCF5;}
+.feedback b{display:block;margin-bottom:6px;font-size:16px;}
+.feedback .exp{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.12);}
+.pregunta{font-size:18px;font-weight:700;margin:0 0 14px;}
+.progreso{display:flex;gap:6px;margin:4px 0 14px;}
+.filahead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:2px;}
+.xsalir{background:none;border:none;color:var(--tinta2);font-size:22px;cursor:pointer;padding:2px 10px;line-height:1;font-family:inherit;}
+.punto{height:6px;flex:1;border-radius:3px;background:#DDE6E4;}
+.punto.hecho{background:var(--primario);}
+.punto.actual{background:var(--tinta);}
+/* tarjetas home */
+.mod{background:var(--tarjeta);border:1px solid var(--borde);border-radius:var(--radio);
+  padding:14px 16px;margin-bottom:10px;width:100%;text-align:left;cursor:pointer;
+  display:flex;align-items:center;gap:13px;font-size:16px;font-family:inherit;color:var(--tinta);}
+.mod .badge{width:44px;height:44px;border-radius:13px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;}
+.mod .info{flex:1;}
+.mod .info b{display:block;}
+.mod .info span{color:var(--tinta2);font-size:13.5px;}
+.hoy{background:linear-gradient(135deg,#6C4CF1,#8E6DF5);color:#fff;border:none;border-radius:22px;padding:20px;width:100%;text-align:left;cursor:pointer;font-family:inherit;margin-bottom:16px;}
+.hoy .t{font-size:21px;font-weight:800;}
+.hoy .s{opacity:.9;font-size:14.5px;margin-top:4px;}
+.hoy .chips{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;}
+.hoy .chip{background:rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;}
+/* teclado numérico */
+.display{background:#F2F0FB;border:1.5px solid var(--borde);border-radius:14px;padding:14px;font-size:26px;font-weight:800;text-align:right;min-height:60px;letter-spacing:.03em;font-variant-numeric:tabular-nums;}
+.teclado{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
+.tecla{background:var(--tarjeta);border:1.5px solid var(--borde);border-radius:12px;padding:13px;font-size:21px;font-weight:700;cursor:pointer;font-family:inherit;}
+.tecla.acc{background:var(--primario);color:#fff;border-color:var(--primario);}
+.tecla.borra{background:#FBEDEF;color:var(--error);border-color:#F2C4CE;}
+.timerbar{height:8px;border-radius:4px;background:#DDE6E4;overflow:hidden;margin:10px 0 14px;}
+.timerbar .llena{height:100%;background:var(--ambar);transition:width .95s linear;}
+/* chips número meta */
+.chipzone{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.nchip{border:1.5px solid var(--borde);background:var(--tarjeta);border-radius:12px;padding:10px 16px;font-size:19px;font-weight:800;cursor:pointer;font-family:inherit;}
+.nchip.num{background:#EAF6F4;border-color:#BFE0DB;color:var(--mate);}
+.nchip.usado{opacity:.3;pointer-events:none;}
+/* ideas */
+.idea{background:#FFF8EC;border:1px solid #F3E2BD;border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15.5px;}
+.idea button{background:none;border:none;font-size:20px;cursor:pointer;}
+input[type=text],textarea{width:100%;border:1.5px solid var(--borde);border-radius:12px;padding:12px;font-size:16.5px;font-family:inherit;background:var(--tarjeta);color:var(--tinta);}
+textarea{min-height:90px;resize:vertical;}
+/* progreso / evolución */
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.stat{background:var(--tarjeta);border:1px solid var(--borde);border-radius:16px;padding:14px;text-align:center;}
+.stat .n{font-size:26px;font-weight:800;font-family:ui-rounded,-apple-system,sans-serif;}
+.stat .l{font-size:12.5px;color:var(--tinta2);}
+.insignia{display:inline-block;font-size:26px;margin-right:6px;filter:grayscale(1);opacity:.35;}
+.insignia.ganada{filter:none;opacity:1;}
+.est{color:var(--ambar);letter-spacing:1px;white-space:nowrap;}
+.est .off{color:#D8DEDC;}
+.lectura-item{background:var(--tarjeta);border:1px solid var(--borde);border-radius:var(--radio);padding:14px 16px;margin-bottom:10px;width:100%;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:16px;font-family:inherit;color:var(--tinta);}
+.lectura-item small{display:block;color:var(--tinta2);font-size:13px;margin-top:2px;}
+.texto p{margin:0 0 12px;font-size:17.5px;line-height:1.7;}
+.titulo-lectura{font-size:21px;font-weight:800;margin:0 0 12px;}
+.glosario dt{font-weight:800;margin-top:10px;}
+.glosario dd{margin:2px 0 0;color:var(--tinta2);font-size:15px;}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--tinta);color:#fff;
+  padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;}
+.toast.ver{opacity:1;}
+.grafica{width:100%;height:auto;}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const TIEMPO_CALC = 15; /* segundos por operación de cálculo mental */
+/* =====================================================================
+   ENTRENA TU MENTE — programa de 6 meses (180 sesiones de ~20 min)
+   =====================================================================
+   CÓMO AGREGAR MÁS PREGUNTAS ("rellenar" el sistema):
+   Opción A (sin tocar el código): dentro de la app → Progreso →
+     "Agregar contenido nuevo". Copia el prompt, pídeselo a Claude o
+     ChatGPT, pega el JSON que te devuelva y listo: se guarda en el
+     teléfono y se mezcla con el banco original.
+   Opción B (editando este archivo): agrega elementos a los arreglos
+     BANCO_* de abajo respetando el formato de cada uno.
+   ===================================================================== */
+
+/* ------------------ BANCOS DE CONTENIDO ------------------ */
+
+/* Analogías: 3 niveles. {q, opts[4], ok, exp} */
+const BANCO_ANALOGIAS = [
+[ // Nivel 1 — concretas
+ {q:"Guante es a mano como calcetín es a…",opts:["zapato","pie","ropa","frío"],ok:1,exp:"La relación es «prenda que cubre esa parte del cuerpo». El guante cubre la mano; el calcetín cubre el pie. Primero descubre la RELACIÓN, luego aplícala."},
+ {q:"Ave es a nido como abeja es a…",opts:["miel","flor","colmena","enjambre"],ok:2,exp:"La relación es «animal y su casa». La miel es lo que produce y la flor es donde trabaja, pero su hogar es la colmena."},
+ {q:"Lápiz es a escribir como tijeras es a…",opts:["papel","cortar","filo","dibujar"],ok:1,exp:"Relación «objeto y su función»: el lápiz sirve para escribir; las tijeras, para cortar. «Papel» es con qué se usa, no para qué sirve."},
+ {q:"Día es a sol como noche es a…",opts:["oscuridad","luna","dormir","estrella fugaz"],ok:1,exp:"Relación «tiempo y su astro característico». La oscuridad es una cualidad, no un astro; la luna es el equivalente del sol en la noche."},
+ {q:"Perro es a ladrar como gato es a…",opts:["maullar","rasguñar","ronronear al dormir","saltar"],ok:0,exp:"Relación «animal y su sonido característico principal». El ronroneo existe, pero el equivalente del ladrido como voz típica es el maullido."},
+ {q:"Frío es a abrigo como lluvia es a…",opts:["nube","charco","paraguas","invierno"],ok:2,exp:"Relación «problema y objeto que te protege de él». Del frío te protege el abrigo; de la lluvia, el paraguas. Nube y charco son causas o efectos, no protección."},
+ {q:"Pez es a agua como águila es a…",opts:["montaña","aire","nido","pluma"],ok:1,exp:"Relación «animal y medio donde se mueve». El pez nada en el agua; el águila vuela en el aire. El nido es su casa, no su medio."},
+ {q:"Libro es a leer como canción es a…",opts:["cantante","radio","escuchar","letra"],ok:2,exp:"Relación «obra y la acción para disfrutarla». Un libro se lee; una canción se escucha."}
+],
+[ // Nivel 2 — relacionales
+ {q:"Semilla es a árbol como huevo es a…",opts:["gallina","ave","nido","cascarón"],ok:1,exp:"Relación «origen y lo que llegará a ser». La semilla se convierte en árbol; el huevo, en ave. «Gallina» es tentadora, pero de un huevo pueden nacer muchas aves, y la gallina es quien lo pone."},
+ {q:"Médico es a hospital como maestro es a…",opts:["alumnos","escuela","pizarrón","libros"],ok:1,exp:"Relación «profesión y su lugar de trabajo». Los alumnos son con quienes trabaja; la escuela es el lugar, igual que el hospital."},
+ {q:"Hambre es a comer como sueño es a…",opts:["cama","soñar","dormir","noche"],ok:2,exp:"Relación «necesidad y acción que la satisface». El hambre se calma comiendo; el sueño, durmiendo. «Soñar» ocurre después, no satisface la necesidad."},
+ {q:"Oveja es a lana como abeja es a…",opts:["panal","aguijón","miel","polen"],ok:2,exp:"Relación «animal y producto que nos da». De la oveja obtenemos lana; de la abeja, miel. El polen lo transporta, no lo produce para nosotros."},
+ {q:"Rueda es a auto como ala es a…",opts:["pájaro","avión","viento","pluma"],ok:1,exp:"Relación «pieza y máquina a la que permite moverse». La rueda mueve al auto; el ala, al avión. «Pájaro» confunde porque también tiene alas, pero no es una máquina como el auto."},
+ {q:"Alegría es a reír como tristeza es a…",opts:["llorar","soledad","gris","consolar"],ok:0,exp:"Relación «emoción y cómo se expresa en el cuerpo». La alegría se muestra riendo; la tristeza, llorando."},
+ {q:"Gota es a océano como grano de arena es a…",opts:["mar","playa","desierto y playa","piedra"],ok:2,exp:"Relación «parte diminuta y el todo enorme que forman muchas juntas». Muchas gotas forman el océano; muchos granos forman desiertos y playas."},
+ {q:"Amanecer es a atardecer como comienzo es a…",opts:["final","medio","mañana","inicio"],ok:0,exp:"Relación «opuestos que marcan los extremos». El amanecer abre el día y el atardecer lo cierra, igual que comienzo y final."}
+],
+[ // Nivel 3 — abstractas
+ {q:"Semilla es a árbol como idea es a…",opts:["cerebro","proyecto realizado","pensamiento","inspiración"],ok:1,exp:"Relación «origen pequeño y resultado desarrollado». Una idea, cuidada y trabajada, se convierte en un proyecto real, igual que la semilla en árbol. «Pensamiento» es un sinónimo, no un resultado."},
+ {q:"Chispa es a incendio como rumor es a…",opts:["secreto","conflicto grande","voz baja","noticia"],ok:1,exp:"Relación «causa pequeña y consecuencia enorme». Una chispa puede iniciar un incendio; un rumor puede crecer hasta volverse un gran conflicto."},
+ {q:"Mapa es a territorio como plano es a…",opts:["arquitecto","regla","casa","dibujo"],ok:2,exp:"Relación «representación y realidad representada». El mapa representa un territorio; el plano representa una casa. El arquitecto lo dibuja, pero no es lo representado."},
+ {q:"Llave es a cerradura como contraseña es a…",opts:["computadora","cuenta","memoria","letra"],ok:1,exp:"Relación «lo que abre y lo que está cerrado». La llave abre la cerradura; la contraseña abre tu cuenta."},
+ {q:"Raíz es a planta como cimiento es a…",opts:["tierra","edificio","concreto","albañil"],ok:1,exp:"Relación «base oculta que sostiene». La raíz sostiene a la planta bajo tierra; el cimiento sostiene al edificio bajo el suelo."},
+ {q:"Síntoma es a enfermedad como pista es a…",opts:["detective","misterio","lupa","sospechoso"],ok:1,exp:"Relación «señal visible de algo oculto». El síntoma revela una enfermedad; la pista revela un misterio. El detective usa la pista, pero la pista apunta al misterio."},
+ {q:"Ensayo es a obra de teatro como borrador es a…",opts:["lápiz","texto final","goma","idea"],ok:1,exp:"Relación «versión de práctica y versión definitiva». El ensayo prepara la obra; el borrador prepara el texto final."},
+ {q:"Brújula es a viajero como valores es a…",opts:["dinero","persona","norte","escuela"],ok:1,exp:"Relación «lo que orienta y quien se orienta». La brújula guía al viajero por el mundo; los valores guían a una persona en sus decisiones. Analogía abstracta: nada se mueve físicamente."}
+]];
+
+/* Intruso: {items[4], ok, exp, alt:[índices también defendibles], altExp} */
+const BANCO_INTRUSO = [
+ {items:["manzana","pera","zanahoria","uva"],ok:2,exp:"La zanahoria es una verdura (raíz); las demás son frutas.",alt:[3],altExp:"También es defendible la uva: es la única que crece en racimos. Lo valioso es tu razón."},
+ {items:["triángulo","cuadrado","círculo","rectángulo"],ok:2,exp:"El círculo no tiene lados rectos ni esquinas; los demás son polígonos."},
+ {items:["feliz","contento","alegre","furioso"],ok:3,exp:"Furioso es una emoción de enojo; las otras tres son formas de alegría."},
+ {items:["lunes","marzo","jueves","sábado"],ok:1,exp:"Marzo es un mes; los demás son días de la semana."},
+ {items:["correr","saltar","pensar","nadar"],ok:2,exp:"Pensar es una acción mental; las otras son acciones físicas del cuerpo."},
+ {items:["guitarra","violín","arpa","flauta"],ok:3,exp:"La flauta es de viento; las otras tres son instrumentos de cuerdas."},
+ {items:["México","Brasil","París","Argentina"],ok:2,exp:"París es una ciudad; los demás son países."},
+ {items:["ojo","oreja","nariz","rodilla"],ok:3,exp:"La rodilla no es un órgano de los sentidos; con los otros vemos, oímos y olemos."},
+ {items:["susurrar","gritar","murmurar","escribir"],ok:3,exp:"Escribir no usa la voz; las otras son formas de hablar.",alt:[1],altExp:"También es defendible «gritar»: es la única en volumen alto. Dos respuestas con buena razón valen."},
+ {items:["oro","plata","madera","cobre"],ok:2,exp:"La madera no es un metal."},
+ {items:["mar","río","lago","montaña"],ok:3,exp:"La montaña no es un cuerpo de agua."},
+ {items:["hormiga","araña","mosca","abeja"],ok:1,exp:"La araña tiene 8 patas y no es un insecto; los insectos tienen 6 patas."}
+];
+
+/* Palabras (sinónimos/antónimos/intensidad): {q, opts[4], ok, exp} */
+const BANCO_PALABRAS = [
+ {q:"¿Cuál palabra expresa MÁS intensidad que «contento»?",opts:["tranquilo","eufórico","normal","despierto"],ok:1,exp:"Las emociones tienen escalera: contento → feliz → eufórico (alegría desbordada). Elegir la palabra exacta hace tu lenguaje más preciso."},
+ {q:"¿Cuál palabra expresa MÁS intensidad que «enojado»?",opts:["molesto","serio","furioso","inquieto"],ok:2,exp:"Molesto es menos que enojado; furioso es la versión máxima. Serio e inquieto ni siquiera son enojo."},
+ {q:"Sinónimo más preciso de «enorme»:",opts:["grande","gigantesco","alto","ancho"],ok:1,exp:"Gigantesco mantiene la idea de tamaño extraordinario. «Grande» se queda corto; alto y ancho hablan de una sola dimensión."},
+ {q:"¿Cuál expresa MÁS intensidad que «miedo»?",opts:["duda","pánico","sorpresa","pena"],ok:1,exp:"La escalera del miedo: nervios → miedo → terror/pánico. El pánico es miedo que paraliza."},
+ {q:"Antónimo de «generoso»:",opts:["amable","tacaño","pobre","callado"],ok:1,exp:"El antónimo es el opuesto exacto: quien no comparte nada es tacaño. «Pobre» habla de cuánto tienes, no de cuánto compartes."},
+ {q:"Antónimo de «valiente»:",opts:["tranquilo","cobarde","débil","lento"],ok:1,exp:"Valiente y cobarde son opuestos frente al peligro. Se puede ser débil y aun así valiente: no confundas fuerza con valor."},
+ {q:"¿Cuál expresa MÁS intensidad que «cansado»?",opts:["aburrido","agotado","dormido","flojo"],ok:1,exp:"Agotado es cansancio extremo, sin energía. Aburrido y flojo son otra cosa, y dormido ya no es un grado de cansancio."},
+ {q:"Sinónimo más preciso de «veloz»:",opts:["rápido","apurado","urgente","puntual"],ok:0,exp:"Veloz y rápido comparten significado. Apurado y urgente hablan de prisa por necesidad; puntual, de llegar a tiempo."},
+ {q:"Antónimo de «antiguo»:",opts:["viejo","moderno","usado","clásico"],ok:1,exp:"Lo opuesto de antiguo es moderno. Cuidado: «viejo» es casi sinónimo, no antónimo. Un clásico es antiguo y valioso."},
+ {q:"¿Cuál expresa MÁS intensidad que «triste»?",opts:["serio","devastado","aburrido","pensativo"],ok:1,exp:"Devastado es una tristeza que arrasa. La escalera: desanimado → triste → devastado."}
+];
+
+/* Definición inversa: {def, acepta:[palabras válidas], pista} */
+const BANCO_DEFINICION = [
+ {def:"Lugar donde se guardan y se prestan libros.",acepta:["biblioteca"],pista:"Empieza con B y hay una en casi todas las escuelas."},
+ {def:"Persona cuyo trabajo es apagar incendios.",acepta:["bombero","bombera"],pista:"Llega en un camión rojo."},
+ {def:"Instrumento para observar las estrellas y los planetas.",acepta:["telescopio"],pista:"Tele- significa «lejos»."},
+ {def:"Ave nocturna de ojos grandes que puede girar mucho la cabeza.",acepta:["buho","lechuza","tecolote"],pista:"Se le considera símbolo de sabiduría."},
+ {def:"Ciencia que estudia los astros: estrellas, planetas y galaxias.",acepta:["astronomia"],pista:"Astro + nomía."},
+ {def:"Persona que pasa un texto de un idioma a otro.",acepta:["traductor","traductora"],pista:"Tra-du..."},
+ {def:"Miedo muy intenso e irracional hacia algo específico.",acepta:["fobia"],pista:"Como en «claustro_____» o «aracno_____»."},
+ {def:"Conjunto de islas cercanas entre sí.",acepta:["archipielago"],pista:"Palabra larga que empieza con «archi»."},
+ {def:"Historia breve con moraleja, casi siempre con animales que hablan.",acepta:["fabula"],pista:"La tortuga y la liebre es una."},
+ {def:"Coincidencia de sonidos al final de los versos de un poema.",acepta:["rima"],pista:"Corazón y canción la tienen."},
+ {def:"Instrumento cuya aguja siempre señala el norte.",acepta:["brujula"],pista:"La usan los exploradores."},
+ {def:"Que ocurre una vez cada año.",acepta:["anual"],pista:"Como tu cumpleaños."}
+];
+
+/* Minitextos: {texto, pregs:[{q,opts,ok,exp}x2]} */
+const BANCO_MINITEXTOS = [
+ {texto:"Sofía guardó su paraguas en la mochila aunque el cielo estaba completamente despejado. A mediodía, sus compañeros corrían empapados por el patio mientras ella caminaba tranquila hacia la salida.",
+  pregs:[
+   {q:"¿Qué guardó Sofía en la mochila? (literal)",opts:["Un impermeable","Un paraguas","Una sombrilla de playa","Una chamarra"],ok:1,exp:"Está escrito en la primera línea. Las preguntas literales se responden señalando el texto con el dedo."},
+   {q:"¿Por qué lo guardó si el cielo estaba despejado? (inferencia)",opts:["Se le olvidó sacarlo","Probablemente revisó el pronóstico o conoce el clima","Le gusta cargar cosas","Era un regalo"],ok:1,exp:"El texto no lo dice, pero el resultado (todos mojados, ella tranquila) sugiere que ella sabía algo que los demás no: previó la lluvia. Inferir es unir pistas."}
+  ]},
+ {texto:"El gato de Lucas se sentó frente a su plato vacío. Maulló mirando a Lucas, luego miró el plato, luego otra vez a Lucas. Repitió la rutina tres veces, cada vez más fuerte.",
+  pregs:[
+   {q:"¿Cuántas veces repitió el gato su rutina? (literal)",opts:["Una","Dos","Tres","Cinco"],ok:2,exp:"El texto lo dice: «repitió la rutina tres veces»."},
+   {q:"¿Qué está «diciendo» el gato con su comportamiento? (inferencia)",opts:["Que quiere salir","Que quiere comida","Que está enfermo","Que quiere jugar con Lucas"],ok:1,exp:"Pistas: plato VACÍO + mirar el plato y luego a Lucas + insistir más fuerte. El gato no habla, pero su conducta comunica: sírveme."}
+  ]},
+ {texto:"Aunque era su cumpleaños, Renata pidió que no compraran pastel. Al final de la fiesta sopló su vela, colocada sobre una gelatina enorme de tres colores, y aplaudió encantada.",
+  pregs:[
+   {q:"¿Sobre qué estaba la vela? (literal)",opts:["Un pastel","Un flan","Una gelatina de tres colores","Un helado"],ok:2,exp:"El texto lo dice tal cual: la vela estaba sobre «una gelatina enorme de tres colores»."},
+   {q:"¿Qué podemos inferir sobre Renata?",opts:["No le gusta celebrar","No quería invitados","Prefiere la gelatina al pastel","Estaba enferma"],ok:2,exp:"Sí celebró (vela, aplausos, encantada); lo único que rechazó fue el pastel y lo sustituyó por gelatina. La inferencia junta lo que rechaza con lo que disfruta."}
+  ]},
+ {texto:"Toda la semana, don Pablo cruzó la calle cada tarde para regar las plantas del balcón de su vecina. El sábado, ella bajó de un taxi con dos maletas y le entregó una caja de dulces típicos.",
+  pregs:[
+   {q:"¿Qué hizo don Pablo toda la semana? (literal)",opts:["Cuidó a un perro","Regó las plantas de su vecina","Recogió el correo","Pintó un balcón"],ok:1,exp:"Está en la primera oración: regó las plantas del balcón de su vecina."},
+   {q:"¿Por qué la vecina le regaló dulces? (inferencia)",opts:["Era su cumpleaños","Le pagó por pintar","Volvió de un viaje y le agradeció el favor","Se los encontró en el taxi"],ok:2,exp:"Pistas: taxi + dos maletas = regresó de viaje; dulces TÍPICOS = comprados en otro lugar. El regalo es un agradecimiento por cuidar sus plantas."}
+  ]}
+];
+
+/* Patrones: {sec:"2, 6, 18, 54, …", opts[4], ok, exp} */
+const BANCO_PATRONES = [
+ {sec:"2, 6, 18, 54, …",opts:["108","162","72","60"],ok:1,exp:"Cada número se multiplica por 3: 54 × 3 = 162. Prueba primero la resta entre vecinos; si crece muy rápido, sospecha multiplicación."},
+ {sec:"1, 4, 9, 16, …",opts:["20","25","24","32"],ok:1,exp:"Son los cuadrados: 1×1, 2×2, 3×3, 4×4… sigue 5×5 = 25."},
+ {sec:"3, 6, 11, 18, …",opts:["25","27","24","36"],ok:1,exp:"Las diferencias crecen de dos en dos: +3, +5, +7… sigue +9: 18 + 9 = 27. Cuando la resta directa no da un número fijo, revisa si las diferencias forman su propio patrón."},
+ {sec:"80, 40, 20, 10, …",opts:["0","5","8","2"],ok:1,exp:"Cada número es la mitad del anterior: 10 ÷ 2 = 5."},
+ {sec:"2, 3, 5, 8, 12, …",opts:["17","16","15","20"],ok:0,exp:"Se suma cada vez uno más: +1, +2, +3, +4… sigue +5: 12 + 5 = 17."},
+ {sec:"1, 1, 2, 3, 5, 8, …",opts:["11","12","13","16"],ok:2,exp:"Cada número es la suma de los dos anteriores: 5 + 8 = 13. Es la famosa sucesión de Fibonacci, que aparece en girasoles y caracoles."},
+ {sec:"5, 10, 9, 18, 17, …",opts:["34","16","26","35"],ok:0,exp:"El patrón alterna dos pasos: ×2, luego −1. Después de 17 toca ×2: 34. Si un solo paso no explica todo, busca patrones que se turnan."},
+ {sec:"100, 90, 81, 73, …",opts:["65","66","64","70"],ok:1,exp:"Se resta cada vez uno menos: −10, −9, −8… sigue −7: 73 − 7 = 66."},
+ {sec:"7, 14, 21, 28, …",opts:["34","36","35","42"],ok:2,exp:"Es la tabla del 7: sigue 7 × 5 = 35."},
+ {sec:"64, 32, 16, 8, …",opts:["4","6","2","0"],ok:0,exp:"Cada número es la mitad: 8 ÷ 2 = 4."},
+ {sec:"1, 2, 4, 7, 11, …",opts:["15","16","14","18"],ok:1,exp:"Diferencias crecientes: +1, +2, +3, +4… sigue +5: 11 + 5 = 16."},
+ {sec:"4, 9, 19, 39, …",opts:["79","78","59","80"],ok:0,exp:"El patrón es ×2 + 1: 39 × 2 + 1 = 79. Cuando casi se duplica pero no exactamente, prueba «por dos más algo»."}
+];
+
+/* Problemas aplicados: {q, resp (número), exp} */
+const BANCO_PROBLEMAS = [
+ {q:"Un pastel para 8 personas cuesta $240. Si cada porción cuesta lo mismo, ¿cuánto costará un pastel para 12 personas?",resp:360,exp:"Primero el precio por porción: 240 ÷ 8 = $30. Luego: 30 × 12 = $360. Dividir para encontrar «el valor de uno» es la llave de casi todos estos problemas."},
+ {q:"Tres cuadernos iguales cuestan $84. ¿Cuánto cuestan 5 cuadernos?",resp:140,exp:"Un cuaderno: 84 ÷ 3 = $28. Cinco: 28 × 5 = $140."},
+ {q:"Una receta para 4 personas usa 2 tazas de harina. ¿Cuántas tazas necesitas para 10 personas?",resp:5,exp:"Para 1 persona: 2 ÷ 4 = 0.5 tazas. Para 10: 0.5 × 10 = 5 tazas. También sirve pensar: 10 personas es 2.5 veces la receta."},
+ {q:"Un camión avanza 60 km cada hora. ¿Cuántos km recorre en 2.5 horas?",resp:150,exp:"60 × 2.5 = 150 km. Truco: 60 × 2 = 120, más la mitad de 60 (30) = 150."},
+ {q:"Ahorras $35 cada semana. ¿Cuántas semanas necesitas para juntar $420?",resp:12,exp:"420 ÷ 35 = 12 semanas. Cuando la pregunta es «cuántas veces cabe», la operación es dividir."},
+ {q:"Repartes 24 chocolates entre 6 amigos en partes iguales. ¿Cuántos le tocan a cada uno?",resp:4,exp:"24 ÷ 6 = 4 chocolates."},
+ {q:"Una playera cuesta $180 y tiene 50% de descuento. ¿Cuánto pagas?",resp:90,exp:"50% es la mitad: 180 ÷ 2 = $90."},
+ {q:"Una cancha mide 25 m de largo y 15 m de ancho. ¿Cuántos metros mide su contorno completo (perímetro)?",resp:80,exp:"Perímetro = suma de todos los lados: 25 + 15 + 25 + 15 = 80 m. Dibuja el rectángulo si dudas: dibujar es pensar."},
+ {q:"Compras 3 boletos de $45 cada uno y pagas con un billete de $200. ¿Cuánto te dan de cambio?",resp:65,exp:"Gasto: 45 × 3 = 135. Cambio: 200 − 135 = $65. Dos pasos: primero el total, luego la resta."},
+ {q:"Una persona nació en 2015. ¿Cuántos años cumplirá en 2030?",resp:15,exp:"2030 − 2015 = 15 años."},
+ {q:"¿Cuánto es el 10% de $250?",resp:25,exp:"El 10% se calcula recorriendo el punto un lugar: 250 → 25. Con ese truco puedes sacar 20% (el doble) o 5% (la mitad)."},
+ {q:"Media docena de huevos cuesta $27. ¿Cuánto cuestan 18 huevos?",resp:81,exp:"Media docena = 6 huevos. 18 huevos son 3 medias docenas: 27 × 3 = $81."}
+];
+
+/* Estimación: {q, opts[4] (rangos), ok, exp} */
+const BANCO_ESTIMACION = [
+ {q:"Sin calcular todavía: ¿cuántos segundos tiene un día?",opts:["Como 1,500","Como 8,600","Como 86,000","Como 860,000"],ok:2,exp:"Cálculo exacto: 60 s × 60 min × 24 h = 86,400. Estimar primero (60×60=3,600 por hora, por 24 ≈ «muchos miles») te protege de respuestas absurdas."},
+ {q:"¿Cuántas horas tiene un año?",opts:["Como 900","Como 8,800","Como 88,000","Como 365"],ok:1,exp:"24 × 365 = 8,760 horas. Estimación rápida: 24 × 365 ≈ 24 × 400 = 9,600, un poco menos."},
+ {q:"Si el corazón late unas 70 veces por minuto, ¿cuántos latidos da en una hora?",opts:["Como 700","Como 4,200","Como 42,000","Como 150"],ok:1,exp:"70 × 60 = 4,200 latidos. Redondear (70 × 60 = 7 × 6 con dos ceros) hace el cálculo mental fácil."},
+ {q:"Un libro tiene 300 páginas numeradas. ¿Cuántas hojas de papel tiene aproximadamente?",opts:["300","600","150","100"],ok:2,exp:"¡Cada hoja tiene dos páginas (frente y vuelta)! 300 ÷ 2 = 150 hojas. Este es un clásico de «lee bien antes de calcular»."},
+ {q:"¿Aproximadamente cuántas semanas tienen 6 meses?",opts:["Como 12","Como 26","Como 52","Como 40"],ok:1,exp:"Un año tiene 52 semanas; la mitad son 26. Anclar en un dato que ya sabes (52 semanas/año) es la base de una buena estimación."},
+ {q:"¿Cuántos minutos tiene una semana?",opts:["Como 1,000","Como 10,000","Como 100,000","Como 700"],ok:1,exp:"60 × 24 = 1,440 minutos al día; × 7 = 10,080. La estimación: 1,440 ≈ 1,500; 1,500 × 7 = 10,500. Muy cerca."},
+ {q:"¿Cuántos días hay en 10 años (sin contar bisiestos)?",opts:["Como 365","Como 3,650","Como 36,500","Como 1,000"],ok:1,exp:"365 × 10 = 3,650. Multiplicar por 10 solo agrega un cero: la estimación más fácil del mundo."},
+ {q:"En un salón de 25 alumnos, ¿cuántos dedos de las manos hay en total?",opts:["Como 100","Como 250","Como 500","Como 50"],ok:1,exp:"10 dedos × 25 = 250. Ojo: si la pregunta hubiera dicho «manos y pies», serían 500. Leer con precisión es parte del cálculo."}
+];
+
+/* Número meta: {nums[4], meta, sol} — usar los CUATRO números una vez */
+const BANCO_META = [
+ {nums:[3,5,8,2],meta:40,sol:"5 × 8 × (3 − 2)"},
+ {nums:[1,2,3,4],meta:24,sol:"1 × 2 × 3 × 4"},
+ {nums:[2,3,4,5],meta:26,sol:"2 × 3 + 4 × 5"},
+ {nums:[6,2,3,1],meta:10,sol:"6 + 3 + 2 − 1"},
+ {nums:[10,5,7,2],meta:45,sol:"10 × 5 − 7 + 2"},
+ {nums:[9,3,2,4],meta:30,sol:"(9 − 4) × 3 × 2"},
+ {nums:[8,3,3,1],meta:27,sol:"8 × 3 + 3 × 1"},
+ {nums:[4,4,6,2],meta:36,sol:"6 × (4 + 4 − 2)"},
+ {nums:[5,5,2,10],meta:100,sol:"(5 × 2 + 10) × 5"},
+ {nums:[6,6,5,2],meta:48,sol:"6 × (5 + 2) + 6"},
+ {nums:[3,7,2,2],meta:24,sol:"(3 + 7 + 2) × 2"},
+ {nums:[9,9,3,1],meta:28,sol:"9 × 9 ÷ 3 + 1"}
+];
+
+/* Creatividad */
+const BANCO_USOS = ["un clip","un ladrillo","un calcetín viejo","un periódico","una cuchara","una botella de plástico","una caja de zapatos","una liga","un popote","un rollo de cinta adhesiva","una cubeta","un paraguas roto","la tapa de un frasco","un cartón de huevo","una escoba","una esponja"];
+const BANCO_QUEPASARIA = ["no existiera el dinero","los humanos durmieran de pie","el mundo no tuviera colores","todos pudiéramos leer la mente","no hubiera gravedad los martes","los animales hablaran solo los domingos","no existiera el olvido","los niños y niñas gobernaran el mundo","la lluvia fuera de sabores","no existieran los espejos","la escuela fuera de noche y se durmiera de día","pudieras pausar el tiempo 10 segundos al día","los zapatos crecieran contigo","los sueños se pudieran grabar y ver al despertar","cada persona naciera con un superpoder inútil","los libros se leyeran solos en voz alta"];
+const BANCO_TRES = [["dragón","semáforo","tortilla"],["astronauta","paleta de hielo","abuela"],["pirata","tarea","nube"],["robot","mercado","lluvia"],["sirena","bicicleta","chicle"],["volcán","biblioteca","gatito"],["fantasma","licuadora","domingo"],["detective","pastel","paraguas"],["extraterrestre","recreo","mochila"],["mago","autobús","sandía"],["dinosaurio","celular","piñata"],["caballero","lavadora","limón"]];
+const BANCO_SCAMPER = ["la mochila escolar","el paraguas","el cepillo de dientes","el pupitre","la lonchera","la bicicleta","el despertador","la regadera del baño"];
+const SCAMPER_PROMPTS = [
+ ["Sustituye","¿Qué parte cambiarías por otra cosa?"],
+ ["Combina","¿Con qué otro objeto lo fusionarías?"],
+ ["Adapta","¿Qué idea de otro objeto le copiarías?"],
+ ["Modifica","¿Qué harías más grande, más pequeño o de otro material?"],
+ ["Otro uso","¿Para qué otra cosa serviría sin cambiarlo?"],
+ ["Elimina","¿Qué parte quitarías y qué pasaría?"],
+ ["Reordena","¿Qué pasaría si funcionara al revés o en otro orden?"]
+];
+/* Acertijos laterales: {q, pistas[2], sol} */
+const BANCO_ACERTIJOS = [
+ {q:"Un señor vive en el piso 10. Cada mañana baja en elevador hasta la calle. Al volver, sube en elevador solo hasta el piso 7 y sigue por las escaleras… excepto los días de lluvia, cuando sube directo hasta el 10. ¿Por qué?",
+  pistas:["Piensa en los botones del elevador y dónde están.","¿Qué objeto lleva la gente los días de lluvia?"],
+  sol:"Es de baja estatura: solo alcanza el botón 7. Los días de lluvia lleva paraguas y con él alcanza a presionar el botón 10. El truco: casi todos suponemos que el problema está en el elevador o en la persona «por dentro», no en algo tan simple como la estatura."},
+ {q:"Dos papás y dos hijos fueron a pescar. Pescaron tres peces y cada uno se llevó un pez completo a casa. ¿Cómo es posible?",
+  pistas:["¿Cuántas personas fueron realmente?","Una misma persona puede ser dos cosas a la vez."],
+  sol:"Eran tres personas: abuelo, papá e hijo. El papá es hijo del abuelo Y papá del niño: cuenta doble. Rompiste la caja si dejaste de suponer que «dos y dos» son cuatro personas."},
+ {q:"¿Qué se moja mientras seca?",
+  pistas:["Está en tu baño.","La usas después de bañarte."],
+  sol:"La toalla: mientras te seca a ti, ella se moja. El truco está en descubrir quién hace cada acción."},
+ {q:"Un caballo está atado a una cuerda de 2 metros, pero alcanza a comer pasto que está a 5 metros. ¿Cómo le hace?",
+  pistas:["Lee otra vez: ¿qué dice exactamente sobre la cuerda?","¿A qué está atada la cuerda?"],
+  sol:"La cuerda no está atada a nada del otro lado. Supusimos que estaba amarrada a un poste… pero el acertijo nunca lo dijo. Detectar lo que TÚ agregaste sin que te lo dijeran: eso es pensamiento crítico puro."},
+ {q:"Entras a un cuarto oscuro con un solo cerillo. Hay una vela, una lámpara de aceite y una chimenea. ¿Qué enciendes primero?",
+  pistas:["Es más simple de lo que parece.","¿Qué necesitas encender antes que cualquiera de las tres cosas?"],
+  sol:"El cerillo. La mente salta a elegir entre las tres opciones y se brinca el paso obvio anterior."},
+ {q:"María vive en una casa de un solo piso donde todo es azul: paredes azules, sillones azules, cortinas azules. ¿De qué color son las escaleras?",
+  pistas:["Vuelve a leer cómo es la casa.","¿Cuántos pisos tiene?"],
+  sol:"No hay escaleras: la casa es de un solo piso. El dato clave estaba al principio, pero el desfile de cosas azules distrae. Los datos del inicio también cuentan."},
+ {q:"¿Qué pesa más: un kilo de plumas o un kilo de piedras?",
+  pistas:["Lee las cantidades con cuidado.","¿Qué dice ANTES de «plumas» y de «piedras»?"],
+  sol:"Pesan lo mismo: un kilo es un kilo. La imagen mental (piedras duras vs. plumas ligeras) intenta ganarle a los datos. Gana quien lee los datos."},
+ {q:"Un pastor tiene 17 ovejas. Se le mueren todas menos 9. ¿Cuántas ovejas le quedan?",
+  pistas:["No hagas la resta todavía.","¿Qué significa «todas menos 9»?"],
+  sol:"Le quedan 9. La palabra «menos» nos empuja a restar 17 − 9, pero la frase dice que 9 sobrevivieron. Las matemáticas empiezan por entender el idioma."},
+ {q:"¿Cuántos animales de cada especie metió Moisés en el arca?",
+  pistas:["No es una pregunta de números.","¿Quién construyó el arca?"],
+  sol:"Ninguno: fue Noé, no Moisés. Cuando una pregunta suena familiar, el cerebro deja de revisar los detalles. Revisar siempre los datos «obvios» es un superpoder."}
+];
+
+/* Banco de lecturas completas (módulo de comprensión lectora) */
+const NIVELES_LECTURA = [
+{
+  id:"n5", clase:"n5", nombre:"5° de primaria", etiqueta:"5°",
+  desc:"Lecturas cortas · literal e inferencial",
+  lecturas:[
+  {
+    id:"n5a", titulo:"El ajolote, el pequeño regenerador", tipo:"Texto informativo",
+    parrafos:[
+      "El ajolote es un anfibio que vive únicamente en los canales de Xochimilco, al sur de la Ciudad de México. Aunque parece una salamandra sonriente, tiene una habilidad que asombra a los científicos de todo el mundo: puede regenerar partes de su cuerpo. Si pierde una pata, le crece una nueva; incluso puede reparar partes de su corazón y de su cerebro.",
+      "A pesar de ser tan especial, el ajolote está en peligro de extinción. La contaminación del agua y la llegada de peces que se comen sus huevos han reducido mucho su población. Por eso, varios grupos de científicos y de habitantes de Xochimilco trabajan juntos: limpian los canales y crean refugios donde los ajolotes pueden vivir seguros.",
+      "Proteger al ajolote no es solo cuidar a un animal curioso. Estudiarlo podría ayudar, en el futuro, a la medicina humana."
+    ],
+    glosario:[
+      ["Anfibio","Animal que puede vivir en el agua y en la tierra, como las ranas."],
+      ["Regenerar","Volver a formar una parte del cuerpo que se perdió."],
+      ["Extinción","Cuando una especie desaparece para siempre."]
+    ],
+    preguntas:[
+      {q:"¿Dónde vive el ajolote en estado natural?",
+       opts:["En los ríos de todo México","En los canales de Xochimilco","En los lagos de Estados Unidos","En el mar Caribe"],
+       ok:1,
+       exp:"El primer párrafo dice que vive «únicamente en los canales de Xochimilco». La palabra «únicamente» significa que no vive en ningún otro lugar de forma natural.",
+       why:{0:"El texto dice «únicamente» en Xochimilco, no en todo México.",2:"El texto no menciona otros países.",3:"El ajolote vive en agua dulce, no en el mar."}},
+      {q:"En el texto, «regenerar» significa:",
+       opts:["Esconderse de los peligros","Cambiar de color","Volver a formar una parte del cuerpo","Nadar muy rápido"],
+       ok:2,
+       exp:"El propio texto lo explica con un ejemplo: «Si pierde una pata, le crece una nueva». Eso es regenerar. Truco: cuando no conozcas una palabra, busca si el texto la explica en la misma oración o en la siguiente.",
+       why:{0:"Esconderse no tiene relación con que le crezca una pata nueva.",1:"El texto no habla de cambios de color.",3:"La velocidad no se menciona en el texto."}},
+      {q:"¿Cuál es la idea principal del texto?",
+       opts:["Los peces son un peligro para los canales","El ajolote es un animal especial que debemos proteger","Xochimilco es un lugar turístico","La medicina humana ya usa ajolotes"],
+       ok:1,
+       exp:"Todo el texto gira alrededor de dos ideas unidas: el ajolote es asombroso (regenera su cuerpo) y está en peligro, por eso hay que protegerlo. La idea principal es la que abarca todo el texto, no un solo detalle.",
+       why:{0:"Es un detalle de un párrafo, no la idea de todo el texto.",2:"El texto no habla de turismo.",3:"El texto dice que «podría ayudar en el futuro», todavía no."}},
+      {q:"¿Por qué crees que científicos y habitantes trabajan JUNTOS?",
+       opts:["Porque los científicos no conocen Xochimilco","Porque proteger al ajolote necesita el esfuerzo de todos","Porque los habitantes quieren vender ajolotes","Porque es un requisito del gobierno"],
+       ok:1,
+       exp:"Esta respuesta no está escrita palabra por palabra: hay que deducirla. El texto muestra que el problema es grande (contaminación, peces invasores), y los problemas grandes necesitan la cooperación de muchas personas.",
+       why:{0:"El texto no dice eso; los habitantes ayudan, no sustituyen a los científicos.",2:"El texto habla de protegerlos, no de venderlos.",3:"El texto no menciona ninguna ley ni requisito."}},
+      {q:"Según el texto, estudiar al ajolote podría ayudar a:",
+       opts:["La medicina humana","La construcción de canales","El deporte acuático","La agricultura"],
+       ok:0,
+       exp:"El último párrafo lo dice directamente: estudiarlo «podría ayudar, en el futuro, a la medicina humana». Si un animal repara su corazón y su cerebro, entenderlo podría servir para curar personas.",
+       why:{1:"Los canales aparecen como su hogar, no como beneficio del estudio.",2:"El texto no habla de deportes.",3:"El texto no menciona la agricultura."}}
+    ]
+  },
+  {
+    id:"n5b", titulo:"El puesto de doña Chela", tipo:"Cuento",
+    parrafos:[
+      "El sábado, Emilia acompañó a su abuela al mercado por primera vez como ayudante oficial del puesto de frutas. «Tu trabajo es cobrar y dar el cambio», le dijo doña Chela, entregándole un delantal que le quedaba enorme.",
+      "El primer cliente pidió dos kilos de mango a treinta pesos el kilo y pagó con un billete de cien. Emilia se quedó congelada un momento, con las monedas temblándole en la mano. Respiró hondo, contó despacio y entregó cuarenta pesos de cambio. El señor sonrió: «Exacto, jovencita».",
+      "Al final del día, a Emilia le dolían los pies, pero no dejaba de sonreír. Su abuela le guiñó un ojo: «El lunes le voy a contar a tu mamá que ya tengo cajera nueva»."
+    ],
+    glosario:[
+      ["Delantal","Prenda que se amarra al cuerpo para no ensuciarse la ropa."],
+      ["Cajera","Persona encargada de cobrar en un negocio."]
+    ],
+    preguntas:[
+      {q:"¿Cuál era el trabajo de Emilia en el puesto?",
+       opts:["Acomodar la fruta","Cobrar y dar el cambio","Atraer a los clientes","Cargar las cajas"],
+       ok:1,
+       exp:"Doña Chela se lo dice directamente: «Tu trabajo es cobrar y dar el cambio». Es una pregunta literal: la respuesta está escrita tal cual en el texto.",
+       why:{0:"El texto no menciona acomodar fruta.",2:"Nadie le pide atraer clientes.",3:"El texto no habla de cargar cajas."}},
+      {q:"¿Cuánto pagó el cliente y cuánto costaban los mangos?",
+       opts:["Pagó $100; los mangos costaban $60","Pagó $100; los mangos costaban $30","Pagó $60; los mangos costaban $100","Pagó $40; los mangos costaban $60"],
+       ok:0,
+       exp:"Pidió DOS kilos a $30 cada kilo: 2 × 30 = $60. Pagó con un billete de $100. Por eso el cambio correcto fue 100 − 60 = $40. Aquí la lectura y las matemáticas trabajan juntas.",
+       why:{1:"$30 era el precio de UN kilo, pero compró dos: el total fue $60.",2:"Está al revés: pagó con $100.",3:"$40 fue el cambio, no lo que pagó."}},
+      {q:"Cuando Emilia «se quedó congelada», el texto quiere decir que:",
+       opts:["Tenía mucho frío","Se quedó inmóvil por los nervios","Se enojó con el cliente","Se durmió un momento"],
+       ok:1,
+       exp:"Es un sentido figurado: no habla de temperatura. Las pistas están alrededor: era su primera vez y las monedas le «temblaban en la mano». Estaba nerviosa y por eso se quedó quieta un instante.",
+       why:{0:"Es el sentido literal, pero el contexto habla de nervios, no de clima.",2:"No hay ninguna señal de enojo en el texto.",3:"Nadie se duerme mientras cobra; no hay pistas de sueño."}},
+      {q:"¿Cómo se sentía Emilia al final del día?",
+       opts:["Arrepentida de haber ido","Cansada pero contenta","Aburrida y con sueño","Enojada con su abuela"],
+       ok:1,
+       exp:"Hay dos pistas juntas: «le dolían los pies» (cansancio) pero «no dejaba de sonreír» (alegría). Los buenos lectores juntan las dos pistas, no solo una.",
+       why:{0:"Sonreír no es señal de arrepentimiento.",2:"El texto no menciona aburrimiento.",3:"Su abuela la felicita y ella sonríe: no hay enojo."}},
+      {q:"¿Qué quiso decir la abuela con «ya tengo cajera nueva»?",
+       opts:["Que va a contratar a otra persona","Que Emilia hizo bien su trabajo y confía en ella","Que Emilia debe pagar la fruta","Que va a cerrar el puesto"],
+       ok:1,
+       exp:"Es una forma cariñosa de felicitarla: si la llama «su cajera», es porque Emilia demostró que puede hacer el trabajo. El guiño de ojo confirma que lo dice con orgullo.",
+       why:{0:"Se refiere a Emilia, no a un extraño.",2:"Nada en el texto habla de que Emilia deba pagar.",3:"Cerrar el puesto no se menciona."}}
+    ]
+  },
+  {
+    id:"n5c", titulo:"Cómo germinar un frijol en casa", tipo:"Texto instructivo",
+    parrafos:[
+      "Materiales: un frasco de vidrio, algodón, tres frijoles crudos y agua.",
+      "Paso 1. Humedece el algodón con agua, sin encharcarlo, y colócalo dentro del frasco. Paso 2. Acomoda los frijoles entre el algodón y la pared del frasco, para poder observarlos. Paso 3. Pon el frasco cerca de una ventana donde reciba luz. Paso 4. Revisa el algodón cada día; si está seco, agrega un poco de agua.",
+      "En tres o cuatro días verás que el frijol se abre y asoma una pequeña raíz. Después aparecerá un tallo que buscará la luz. Importante: si el algodón tiene demasiada agua, el frijol se pudrirá en lugar de germinar."
+    ],
+    glosario:[
+      ["Germinar","Cuando una semilla despierta y empieza a crecer."],
+      ["Humedecer","Mojar un poco, sin empapar."],
+      ["Tallo","Parte de la planta que crece hacia arriba y sostiene las hojas."]
+    ],
+    preguntas:[
+      {q:"¿Para qué sirve este texto?",
+       opts:["Para contar una historia","Para dar instrucciones paso a paso","Para dar una opinión sobre las plantas","Para hacer reír al lector"],
+       ok:1,
+       exp:"Es un texto instructivo: tiene materiales, pasos numerados y verbos que ordenan («humedece», «coloca», «revisa»). Reconocer el tipo de texto te ayuda a saber cómo leerlo.",
+       why:{0:"No hay personajes ni sucesos: no es un cuento.",2:"No dice «me parece» ni «creo que»: no opina.",3:"No busca el humor, busca que logres germinar el frijol."}},
+      {q:"¿Qué se debe hacer ANTES de acomodar los frijoles?",
+       opts:["Poner el frasco en la ventana","Humedecer el algodón y meterlo al frasco","Agregar agua todos los días","Esperar tres días"],
+       ok:1,
+       exp:"El orden importa en un instructivo: el Paso 1 es humedecer el algodón y colocarlo en el frasco; los frijoles se acomodan en el Paso 2.",
+       why:{0:"Eso es el Paso 3, viene después.",2:"Revisar el agua es el Paso 4, el último.",3:"La espera es al final, cuando ya está todo listo."}},
+      {q:"¿Por qué se acomodan los frijoles pegados a la pared del frasco?",
+       opts:["Para que no se muevan con el viento","Para poder observarlos crecer","Para que reciban menos luz","Para que el algodón no se ensucie"],
+       ok:1,
+       exp:"El texto da la razón en la misma oración: «para poder observarlos». Si el frijol quedara en el centro, el algodón lo taparía y no verías la raíz ni el tallo.",
+       why:{0:"El frasco está dentro de casa; el viento no es el motivo.",2:"Al contrario: el frasco va cerca de la luz.",3:"El texto no habla de ensuciar el algodón."}},
+      {q:"¿Qué pasará si el algodón tiene DEMASIADA agua?",
+       opts:["El frijol crecerá más rápido","El frijol se pudrirá","El frasco se romperá","Saldrán dos plantas"],
+       ok:1,
+       exp:"El texto lo advierte al final: con demasiada agua «el frijol se pudrirá en lugar de germinar». Las advertencias suelen aparecer con palabras como «importante» o «cuidado».",
+       why:{0:"Es lo contrario: el exceso de agua lo daña.",2:"El texto no menciona que el frasco se rompa.",3:"La cantidad de agua no multiplica las plantas."}},
+      {q:"Según el texto, ¿qué aparece PRIMERO cuando el frijol germina?",
+       opts:["Una flor","Una hoja","Una pequeña raíz","Un fruto"],
+       ok:2,
+       exp:"El texto describe la secuencia: primero «asoma una pequeña raíz» y DESPUÉS aparece el tallo. Leer con atención el orden de los sucesos es clave en textos de ciencia.",
+       why:{0:"Las flores no se mencionan en el texto.",1:"El tallo (que sostiene las hojas) viene después de la raíz.",3:"Los frutos tardarían mucho más y no aparecen en el texto."}}
+    ]
+  }]
+},
+{
+  id:"n6", clase:"n6", nombre:"6° de primaria", etiqueta:"6°",
+  desc:"Idea principal · hecho vs. opinión",
+  lecturas:[
+  {
+    id:"n6a", titulo:"Abejas en la ciudad", tipo:"Texto informativo",
+    parrafos:[
+      "Cuando pensamos en abejas, imaginamos campos llenos de flores. Sin embargo, cada vez más abejas viven en las ciudades. En azoteas de edificios de lugares como la Ciudad de México, Nueva York o París, existen colmenas urbanas cuidadas por apicultores.",
+      "Aunque parezca extraño, las ciudades pueden ofrecerles ventajas. En los parques y jardines urbanos florecen plantas variadas durante casi todo el año, y ahí se usan menos plaguicidas que en los campos de cultivo. Las abejas, a cambio, polinizan las plantas de la ciudad: transportan el polen de flor en flor y permiten que se produzcan frutos y semillas.",
+      "Los expertos calculan que una gran parte de los cultivos que comemos depende de polinizadores como las abejas. Por eso, cuando una colmena aparece en un lugar inconveniente, lo recomendable no es destruirla, sino llamar a especialistas que la trasladen a un sitio seguro. Proteger a las abejas es, en el fondo, proteger nuestra propia comida."
+    ],
+    glosario:[
+      ["Apicultor","Persona que cría y cuida abejas."],
+      ["Polinizar","Llevar polen de una flor a otra para que se formen frutos y semillas."],
+      ["Plaguicida","Sustancia química usada para matar insectos o plagas."]
+    ],
+    preguntas:[
+      {q:"¿Cuál es la idea principal del texto?",
+       opts:["Las azoteas son buenos lugares para construir","Las abejas también viven en ciudades y es importante protegerlas","París tiene muchos parques","Los plaguicidas son necesarios en el campo"],
+       ok:1,
+       exp:"El texto completo desarrolla esa idea: primero muestra que hay abejas urbanas, luego explica por qué les conviene la ciudad y termina diciendo por qué protegerlas nos beneficia. La idea principal cubre TODO el texto.",
+       why:{0:"Las azoteas son solo un detalle del primer párrafo.",2:"París se menciona solo como ejemplo.",3:"El texto dice lo contrario: en la ciudad hay MENOS plaguicidas, y eso es una ventaja."}},
+      {q:"Según el texto, una ventaja de la ciudad para las abejas es que:",
+       opts:["Hay menos personas","Hay flores variadas casi todo el año","Los edificios las protegen de la lluvia","No existen otros insectos"],
+       ok:1,
+       exp:"El segundo párrafo menciona dos ventajas: plantas variadas que florecen casi todo el año y menos plaguicidas. La opción correcta corresponde a la primera.",
+       why:{0:"El texto no habla de la cantidad de personas.",2:"La lluvia no se menciona.",3:"El texto no dice que no haya otros insectos."}},
+      {q:"¿Qué significa «polinizar» de acuerdo con el texto?",
+       opts:["Fabricar miel en la colmena","Llevar polen de flor en flor para que haya frutos","Construir colmenas en las azoteas","Limpiar los jardines de plagas"],
+       ok:1,
+       exp:"El texto lo define después de los dos puntos: «transportan el polen de flor en flor y permiten que se produzcan frutos y semillas». Los dos puntos (:) suelen anunciar una explicación.",
+       why:{0:"La miel ni siquiera se menciona en el texto.",2:"Las colmenas las cuidan los apicultores; eso no es polinizar.",3:"Las abejas no limpian plagas."}},
+      {q:"¿Cuál de las siguientes es una OPINIÓN y no un hecho?",
+       opts:["Existen colmenas urbanas en varias ciudades","Las abejas transportan polen","Lo recomendable es llamar a especialistas","En los parques florecen plantas variadas"],
+       ok:2,
+       exp:"«Lo recomendable es...» expresa lo que el autor considera mejor: es un consejo, una postura. Los hechos se pueden comprobar; las opiniones y recomendaciones expresan un juicio. Palabras clave: «recomendable», «deberíamos», «lo mejor es».",
+       why:{0:"Es un hecho comprobable: esas colmenas existen.",1:"Es un hecho de la naturaleza, comprobable por la ciencia.",3:"Es un hecho observable en los parques."}},
+      {q:"¿Qué quiere decir la frase final: «proteger a las abejas es proteger nuestra propia comida»?",
+       opts:["Que las abejas se comen nuestra comida","Que sin polinizadores habría menos frutos y cultivos","Que debemos guardar comida para las abejas","Que la miel es el alimento más importante"],
+       ok:1,
+       exp:"Hay que conectar dos ideas del texto: gran parte de los cultivos depende de los polinizadores. Si desaparecen las abejas, se producirían menos frutos y semillas, es decir, menos comida para nosotros.",
+       why:{0:"Las abejas se alimentan de las flores, no de nuestra comida.",2:"El texto no pide alimentarlas.",3:"La miel no aparece en el texto; el argumento es sobre los cultivos."}}
+    ]
+  },
+  {
+    id:"n6b", titulo:"La caja de la mudanza", tipo:"Cuento",
+    parrafos:[
+      "Cuando llegaron a la casa nueva, Mateo se encerró en su cuarto vacío. No conocía a nadie en esa ciudad y extrañaba hasta el ruido del camión de la basura de su antigua calle. Entre las cajas de la mudanza encontró una que no reconocía, marcada con plumón: «Para Mateo. Abrir solo si el día está gris».",
+      "Adentro había un álbum de fotos, una bolsa de canicas y una carta con la letra temblorosa de su abuelo: «Cuando yo tenía tu edad también me mudé de ciudad. Pensé que nunca volvería a tener amigos. Me equivoqué: los amigos no se quedan en los lugares, se hacen en ellos. Sal a la calle con las canicas. Funcionó en 1962 y va a funcionar ahora».",
+      "Mateo se quedó mirando la bolsa un buen rato. Luego se guardó tres canicas en el bolsillo y bajó las escaleras. Desde la banqueta de enfrente, dos niños lo miraron con curiosidad."
+    ],
+    glosario:[
+      ["Mudanza","Cambio de casa: llevar todas tus cosas a un lugar nuevo."],
+      ["Banqueta","Acera; la orilla de la calle por donde caminan las personas."]
+    ],
+    preguntas:[
+      {q:"¿Por qué Mateo se encerró en su cuarto?",
+       opts:["Estaba castigado","Se sentía triste y solo en la ciudad nueva","Quería abrir todas las cajas","Estaba cansado del viaje"],
+       ok:1,
+       exp:"El texto da las pistas: «no conocía a nadie» y «extrañaba hasta el ruido del camión de la basura». Extrañar cosas tan pequeñas es una señal de que se siente solo y triste.",
+       why:{0:"Nadie lo castiga en el cuento.",2:"Solo encontró una caja por casualidad; no era su plan.",3:"El cansancio no se menciona; se mencionan la soledad y la nostalgia."}},
+      {q:"¿Qué significa la frase del abuelo: «los amigos no se quedan en los lugares, se hacen en ellos»?",
+       opts:["Que los amigos viejos ya no importan","Que en cada lugar nuevo se pueden hacer amigos nuevos","Que es mejor no tener amigos","Que los amigos siempre viven cerca"],
+       ok:1,
+       exp:"El abuelo usa su propia historia para enseñarle algo: la amistad no depende del lugar donde vives, sino de lo que haces donde estás. Por eso lo anima a salir con las canicas: es una forma de empezar.",
+       why:{0:"El abuelo no desprecia a los amigos anteriores; habla de hacer nuevos.",2:"Es lo contrario del mensaje del abuelo.",3:"El abuelo mismo se mudó lejos y aun así hizo amigos."}},
+      {q:"¿Por qué el abuelo escribió «Abrir solo si el día está gris»?",
+       opts:["Porque la caja se dañaba con el sol","Porque sabía que Mateo tendría un día triste y quería ayudarlo justo entonces","Porque le gustaba el clima nublado","Porque la carta hablaba de la lluvia"],
+       ok:1,
+       exp:"«Día gris» es un sentido figurado: significa un día triste. El abuelo preparó la caja ANTES, imaginando que la mudanza sería difícil. Es una muestra de que conocía bien a su nieto.",
+       why:{0:"Es el sentido literal; el cuento no habla del sol ni de daños.",2:"El clima real no es el tema del cuento.",3:"La carta habla de mudanzas y amigos, no de lluvia."}},
+      {q:"Al final, ¿qué podemos INFERIR que hará Mateo?",
+       opts:["Regresará a su antigua ciudad","Intentará hacer amigos con los niños de enfrente","Tirará las canicas a la basura","Escribirá una carta de reclamo"],
+       ok:1,
+       exp:"El cuento no lo dice con palabras, pero lo muestra con acciones: se guarda las canicas (el consejo del abuelo), baja a la calle y ahí hay dos niños mirándolo con curiosidad. Todas las pistas apuntan al mismo lugar.",
+       why:{0:"Nada indica un regreso; al contrario, sale a la calle nueva.",2:"Guardarse tres canicas en el bolsillo indica que piensa usarlas.",3:"No hay ningún reclamo en la historia."}},
+      {q:"¿Cuál es el tema central de este cuento?",
+       opts:["Las mudanzas son peligrosas","Adaptarse a los cambios con ayuda del cariño de la familia","Las canicas son el mejor juguete","Los abuelos escriben muchas cartas"],
+       ok:1,
+       exp:"El tema es la idea profunda detrás de la historia: Mateo enfrenta un cambio difícil (la mudanza) y el cariño de su abuelo, que anticipó ese momento, le da el empujón para adaptarse.",
+       why:{0:"El cuento no presenta ningún peligro.",2:"Las canicas son solo el medio, no el mensaje.",3:"Es un detalle, no el tema profundo del cuento."}}
+    ]
+  },
+  {
+    id:"n6c", titulo:"¿Tareas escolares: sí o no?", tipo:"Texto argumentativo",
+    parrafos:[
+      "Desde hace años, familias y maestros discuten una pregunta: ¿las tareas escolares ayudan realmente a aprender? Quienes están a favor señalan que la tarea permite practicar lo visto en clase y crea hábitos de responsabilidad y organización. Practicar en casa, dicen, es como entrenar fuera del partido.",
+      "Quienes están en contra responden que el exceso de tarea roba tiempo de juego, deporte y convivencia familiar, actividades que también enseñan. Además, advierten que no todos los niños tienen en casa las mismas condiciones para hacerla: algunos cuentan con ayuda y un lugar tranquilo; otros no.",
+      "Algunos especialistas proponen un punto medio: tareas breves, con un propósito claro, y no como castigo ni por costumbre. Quizá la pregunta correcta no sea cuánta tarea dejar, sino para qué sirve cada tarea que se deja."
+    ],
+    glosario:[
+      ["Argumento","Razón que se da para defender una idea."],
+      ["Punto medio","Solución que toma algo de las dos posturas enfrentadas."]
+    ],
+    preguntas:[
+      {q:"¿Qué busca principalmente este texto?",
+       opts:["Convencer de que la tarea debe prohibirse","Presentar dos posturas sobre las tareas y una propuesta intermedia","Contar la historia de un niño con mucha tarea","Explicar cómo hacer la tarea más rápido"],
+       ok:1,
+       exp:"El texto presenta los argumentos a favor (párrafo 1), los argumentos en contra (párrafo 2) y una propuesta de punto medio (párrafo 3). No toma partido total por ninguna postura.",
+       why:{0:"El texto muestra las dos posturas; no pide prohibir la tarea.",2:"No hay personajes ni historia: es un texto de opinión y argumentos.",3:"No da consejos ni técnicas de rapidez."}},
+      {q:"¿Cuál es un argumento A FAVOR de la tarea según el texto?",
+       opts:["Roba tiempo de juego","Permite practicar lo visto en clase","No todos tienen las mismas condiciones en casa","Debe dejarse como castigo"],
+       ok:1,
+       exp:"El párrafo de los que están a favor menciona dos razones: practicar lo aprendido y crear hábitos de responsabilidad. Ojo: en textos con dos posturas, identifica bien a quién pertenece cada argumento.",
+       why:{0:"Ese es un argumento EN CONTRA.",2:"Ese también es un argumento EN CONTRA.",3:"El texto dice justo lo contrario: que NO debe ser castigo."}},
+      {q:"La comparación «practicar en casa es como entrenar fuera del partido» sirve para:",
+       opts:["Demostrar que el deporte es mejor que la escuela","Explicar una idea usando algo conocido","Confundir al lector","Criticar a los maestros"],
+       ok:1,
+       exp:"Es una analogía: compara la tarea con el entrenamiento deportivo, algo que casi todos conocemos, para que la idea se entienda mejor. Los autores usan comparaciones para hacer más claros sus argumentos.",
+       why:{0:"No compara cuál es mejor; usa el deporte solo como ejemplo.",2:"Busca lo contrario: aclarar, no confundir.",3:"No hay ninguna crítica a los maestros en esa frase."}},
+      {q:"¿Cuál de estas frases del texto es un HECHO comprobable?",
+       opts:["«Quizá la pregunta correcta no sea cuánta tarea dejar»","«Practicar en casa es como entrenar fuera del partido»","«No todos los niños tienen en casa las mismas condiciones»","«La tarea es lo más importante de la escuela»"],
+       ok:2,
+       exp:"Que las condiciones en los hogares son distintas se puede comprobar observando la realidad. En cambio, «quizá» anuncia una duda y la comparación del entrenamiento es una forma de opinar. La última frase ni siquiera aparece en el texto.",
+       why:{0:"«Quizá» indica posibilidad y opinión, no un hecho.",1:"Es una comparación para argumentar, no algo comprobable.",3:"Esa frase no está en el texto y además sería una opinión."}},
+      {q:"¿Qué proponen los especialistas mencionados al final?",
+       opts:["Eliminar todas las tareas","Tareas breves y con propósito claro","Más horas de tarea diaria","Dejar tarea solo como castigo"],
+       ok:1,
+       exp:"El punto medio del último párrafo: «tareas breves, con un propósito claro, y no como castigo ni por costumbre». Los textos argumentativos suelen cerrar con la postura o propuesta del autor.",
+       why:{0:"Eliminar todo sería la postura extrema, no el punto medio.",2:"Nadie propone aumentar las horas.",3:"El texto rechaza explícitamente la tarea como castigo."}}
+    ]
+  }]
+},
+{
+  id:"n7", clase:"n7", nombre:"1° de secundaria", etiqueta:"1°S",
+  desc:"Inferencia profunda · lectura crítica",
+  lecturas:[
+  {
+    id:"n7a", titulo:"El agua que no vemos", tipo:"Texto expositivo",
+    parrafos:[
+      "Cierra la llave mientras te lavas los dientes: ese es el consejo clásico para ahorrar agua. Es correcto, pero incompleto. La mayor parte del agua que consumimos no sale de nuestras llaves, sino que está «escondida» en los productos que usamos y comemos. A esa agua invisible se le llama huella hídrica.",
+      "Producir una taza de café requiere el agua necesaria para cultivar, cosechar y procesar los granos. Fabricar unos pantalones de mezclilla implica regar campos de algodón, teñir la tela y lavar la prenda en la fábrica. Cada objeto cotidiano arrastra, sin que lo notemos, una larga historia de agua.",
+      "Esto no significa que debamos dejar de tomar café o de vestirnos. Significa que nuestras decisiones de consumo tienen consecuencias que no vemos directamente. Comprar solo lo necesario, reutilizar la ropa o desperdiciar menos comida ahorra mucha más agua que cualquier llave cerrada. El primer paso, como casi siempre, es dejar de creer que lo invisible no existe."
+    ],
+    glosario:[
+      ["Huella hídrica","Cantidad total de agua que se necesita para producir un bien o servicio."],
+      ["Consumo","Acción de comprar y usar productos o servicios."]
+    ],
+    preguntas:[
+      {q:"¿Cuál es la tesis (idea central) del texto?",
+       opts:["Cerrar la llave al lavarse los dientes es inútil","La mayor parte del agua que consumimos está oculta en los productos","El café gasta más agua que la mezclilla","Debemos dejar de comprar ropa"],
+       ok:1,
+       exp:"El texto abre corrigiendo una creencia común («es correcto, pero incompleto») y dedica todo su desarrollo a explicar el agua «escondida» en los productos. Esa es la tesis; lo demás son ejemplos o conclusiones derivadas.",
+       why:{0:"El texto dice que el consejo «es correcto», solo que incompleto.",2:"El texto no compara cuál gasta más; ambos son ejemplos.",3:"El texto lo niega explícitamente: «no significa que debamos dejar de... vestirnos»."}},
+      {q:"La función de los ejemplos del café y los pantalones es:",
+       opts:["Criticar a las fábricas","Hacer concreto y comprensible un concepto abstracto","Comparar precios de productos","Promover otras bebidas"],
+       ok:1,
+       exp:"«Huella hídrica» es un concepto abstracto; los ejemplos lo aterrizan en objetos que cualquiera conoce. En los textos expositivos, los ejemplos existen para servir a la idea central.",
+       why:{0:"El texto describe procesos, no acusa a nadie.",2:"Los precios no aparecen en ningún momento.",3:"No sugiere sustituir el café por otra cosa."}},
+      {q:"Según el texto, ¿qué acción ahorraría MÁS agua?",
+       opts:["Cerrar la llave al lavarse los dientes","Desperdiciar menos comida y comprar solo lo necesario","Bañarse más rápido","Lavar la ropa con agua fría"],
+       ok:1,
+       exp:"El último párrafo lo afirma directamente: consumir menos y desperdiciar menos «ahorra mucha más agua que cualquier llave cerrada», porque ataca el agua invisible, que es la mayor parte.",
+       why:{0:"El texto dice que es correcto pero insuficiente frente al agua oculta.",2:"El baño rápido no se menciona y sigue siendo agua «visible».",3:"La temperatura del agua no aparece en el texto."}},
+      {q:"¿Qué quiere decir la frase final: «dejar de creer que lo invisible no existe»?",
+       opts:["Que debemos creer en cosas sobrenaturales","Que hay que tomar en cuenta las consecuencias que no vemos directamente","Que el agua es transparente","Que los científicos ocultan información"],
+       ok:1,
+       exp:"Es una frase en sentido figurado que resume el texto: el agua de los productos no se ve, pero es real y es la mayor parte. Ignorarla solo porque no la vemos es el error que el autor quiere corregir.",
+       why:{0:"El texto habla de consumo y agua, no de lo sobrenatural.",2:"Juega con la palabra «invisible», pero no se refiere al color del agua.",3:"No hay ninguna acusación de ocultamiento en el texto."}},
+      {q:"El tono del autor hacia el lector es:",
+       opts:["De regaño y culpa","De invitación a reflexionar y actuar","De burla","De indiferencia"],
+       ok:1,
+       exp:"El autor aclara que no pide sacrificios extremos («no significa que debamos dejar de tomar café») y propone acciones posibles. Informa y persuade sin culpar: invita a mirar distinto y decidir mejor.",
+       why:{0:"Evita la culpa: valida el consejo clásico y ofrece alternativas realistas.",2:"No hay ironía ni burla hacia el lector.",3:"Un autor indiferente no cerraría pidiendo un «primer paso»."}}
+    ]
+  },
+  {
+    id:"n7b", titulo:"La banca del andén", tipo:"Cuento",
+    parrafos:[
+      "Todos los martes, don Ramiro llegaba a la estación a las cinco en punto, se sentaba en la misma banca del andén dos y dejaba pasar el tren de las cinco y cuarto sin subirse. Los empleados de la estación ya lo conocían; el más joven, Óscar, se moría de curiosidad, pero nunca se había atrevido a preguntar.",
+      "Un martes de lluvia, Óscar le acercó un café. «¿Espera usted a alguien?», se animó por fin. Don Ramiro sonrió sin dejar de mirar las vías. «En este andén conocí a mi esposa hace cuarenta años. Ella venía llegando de su pueblo y yo la ayudé con las maletas. Falleció en marzo». Dio un sorbo al café. «Los martes no vengo a esperar un tren, muchacho. Vengo a visitar un recuerdo».",
+      "Desde entonces, cada martes, en la banca del andén dos había dos cafés humeantes. Y a veces, entre tren y tren, también dos risas."
+    ],
+    glosario:[
+      ["Andén","Plataforma de la estación donde las personas esperan el tren."],
+      ["Humeante","Que suelta vapor porque está caliente."]
+    ],
+    preguntas:[
+      {q:"¿Por qué don Ramiro dejaba pasar el tren sin subirse?",
+       opts:["Se quedaba dormido en la banca","No le alcanzaba para el boleto","No iba a viajar: iba a recordar a su esposa","Esperaba un tren diferente"],
+       ok:2,
+       exp:"Él mismo lo revela: «No vengo a esperar un tren... vengo a visitar un recuerdo». El andén es el lugar donde conoció a su esposa; sentarse ahí es su forma de estar cerca de ella.",
+       why:{0:"El cuento no menciona que se durmiera.",1:"El dinero no aparece en la historia.",3:"Él dice explícitamente que no espera ningún tren."}},
+      {q:"¿Qué podemos inferir sobre Óscar al acercarle un café?",
+       opts:["Quería que don Ramiro se fuera de la estación","Sentía curiosidad y también empatía por él","Debía cobrarle el uso de la banca","Quería venderle un boleto"],
+       ok:1,
+       exp:"El texto dice que «se moría de curiosidad», pero el gesto del café —en un día de lluvia— muestra algo más: interés genuino y amabilidad. Un detalle pequeño puede revelar el carácter de un personaje.",
+       why:{0:"Un café de cortesía es un gesto de acercamiento, no de expulsión.",2:"Nada en el cuento sugiere un cobro.",3:"Óscar no intenta venderle nada; le hace una pregunta personal."}},
+      {q:"La frase «vengo a visitar un recuerdo» significa que don Ramiro:",
+       opts:["Visita el museo de la estación","Revive en ese lugar la memoria de su esposa","Ha perdido la memoria","Busca un objeto que olvidó"],
+       ok:1,
+       exp:"Es un sentido figurado: los recuerdos no se visitan como se visita una casa, pero los lugares importantes nos permiten «encontrarnos» con las personas que ya no están. El andén es su punto de encuentro con la memoria de ella.",
+       why:{0:"No existe ningún museo en el cuento.",2:"Al contrario: recuerda con toda claridad.",3:"No busca objetos; el «recuerdo» es su esposa."}},
+      {q:"El final —«dos cafés humeantes... también dos risas»— sugiere que:",
+       opts:["Don Ramiro dejó de ir a la estación","Nació una amistad entre Óscar y don Ramiro","La esposa de don Ramiro regresó","La estación cerró los martes"],
+       ok:1,
+       exp:"El cuento no lo dice con palabras; lo muestra con imágenes: DOS cafés y DOS risas cada martes indican que ahora Óscar lo acompaña. El dolor de don Ramiro no desaparece, pero ya no está solo.",
+       why:{0:"Si hay dos cafés en la banca cada martes, él sigue yendo.",2:"El texto dice que ella falleció; los dos cafés son de Óscar y don Ramiro.",3:"Los trenes siguen pasando «entre tren y tren»."}},
+      {q:"¿Cuál es el tema central del cuento?",
+       opts:["La puntualidad de los trenes","La memoria, el duelo y la compañía inesperada","Los peligros de las estaciones","La importancia de tomar café"],
+       ok:1,
+       exp:"La historia entrelaza tres hilos: cómo recordamos a quienes perdimos (la banca), cómo vivimos el duelo (los martes de don Ramiro) y cómo la compañía de otros puede aliviarlo (Óscar). El tema es la idea profunda, no la anécdota.",
+       why:{0:"Los trenes son solo el escenario.",2:"No ocurre ningún peligro en el cuento.",3:"El café es un símbolo de compañía, no el tema."}}
+    ]
+  },
+  {
+    id:"n7c", titulo:"Me lo dijo un influencer", tipo:"Texto argumentativo",
+    parrafos:[
+      "«Este producto cambió mi vida», dice sonriendo una persona famosa frente a la cámara, sosteniendo una bebida. Millones de adolescentes ven el video. Lo que muchos no notan es la pequeña etiqueta en la esquina: «contenido pagado». No es una recomendación de amigo: es publicidad.",
+      "Las marcas saben que los adolescentes confían más en las personas que sienten cercanas que en los comerciales tradicionales. Por eso pagan a creadores de contenido para que presenten productos como si fueran parte natural de su vida diaria. La estrategia funciona: se percibe como consejo sincero lo que en realidad es un anuncio diseñado y cobrado.",
+      "Esto no convierte a toda la publicidad en un engaño, ni a todos los creadores en mentirosos. Pero sí exige espectadores más atentos. Antes de comprar algo que viste en redes, conviene hacerse tres preguntas: ¿quién paga este mensaje?, ¿qué gana esta persona si yo compro?, ¿existe evidencia de lo que promete? La publicidad no es mala; consumirla sin pensar, sí."
+    ],
+    glosario:[
+      ["Contenido pagado","Publicación por la que una marca pagó para promocionar algo."],
+      ["Evidencia","Pruebas comprobables de que algo es cierto."],
+      ["Estrategia","Plan diseñado para lograr un objetivo."]
+    ],
+    preguntas:[
+      {q:"¿Cuál es el propósito principal del autor?",
+       opts:["Prohibir la publicidad en redes sociales","Que los adolescentes identifiquen la publicidad encubierta y la consuman con pensamiento crítico","Defender a los creadores de contenido","Vender un producto mejor"],
+       ok:1,
+       exp:"El texto describe la estrategia (párrafos 1 y 2) y desemboca en su verdadero objetivo: dar herramientas al lector, las tres preguntas del final. Su propósito es formar espectadores críticos, no prohibir ni acusar.",
+       why:{0:"El autor lo aclara: «la publicidad no es mala».",2:"Tampoco los ataca; matiza: «ni a todos los creadores en mentirosos».",3:"El texto no promociona ningún producto."}},
+      {q:"¿Por qué las marcas prefieren pagar a creadores de contenido, según el texto?",
+       opts:["Porque cobran menos que la televisión","Porque los adolescentes confían más en personas que sienten cercanas","Porque los comerciales están prohibidos","Porque los creadores usan mejor las cámaras"],
+       ok:1,
+       exp:"Está en el segundo párrafo: la confianza en alguien «cercano» hace que el anuncio se perciba como consejo sincero. Esa confianza es exactamente lo que la marca está comprando.",
+       why:{0:"El costo no se compara en el texto.",2:"Los comerciales tradicionales existen; solo son menos efectivos con adolescentes.",3:"La técnica de cámara no se menciona."}},
+      {q:"La frase «Este producto cambió mi vida» es un ejemplo de:",
+       opts:["Un hecho verificado científicamente","Una afirmación exagerada sin evidencia presentada","Una ley sobre publicidad","Una pregunta retórica"],
+       ok:1,
+       exp:"Es una afirmación emocional y absoluta que no viene acompañada de ninguna prueba. Justo por eso el autor propone preguntar «¿existe evidencia de lo que promete?». Frases muy grandiosas + cero pruebas = señal de alerta.",
+       why:{0:"No se presenta ningún estudio ni prueba que la respalde.",2:"Es una frase publicitaria, no una ley.",3:"No es una pregunta: es una afirmación."}},
+      {q:"¿Qué señala la etiqueta «contenido pagado»?",
+       opts:["Que el video es de mala calidad","Que una marca pagó por esa publicación","Que el producto es caro","Que el video fue censurado"],
+       ok:1,
+       exp:"El primer párrafo lo explica: esa etiqueta revela que «no es una recomendación de amigo: es publicidad». Aprender a localizar esa etiqueta es una habilidad concreta de lectura crítica en redes.",
+       why:{0:"La etiqueta habla del pago, no de la calidad.",2:"No indica el precio del producto.",3:"Censura y publicidad pagada son cosas distintas."}},
+      {q:"¿Con cuál de estas ideas estaría DE ACUERDO el autor?",
+       opts:["Todo lo que dicen los influencers es mentira","Hay que dejar de usar redes sociales","Se puede ver publicidad, pero haciéndose preguntas antes de comprar","Los adolescentes no pueden pensar críticamente"],
+       ok:2,
+       exp:"Esta pregunta pide entender la postura completa del autor: no satanizar la publicidad ni a los creadores, sino consumir con criterio. Las tres preguntas finales son exactamente eso: un método para pensar antes de comprar.",
+       why:{0:"El autor dice lo contrario: «ni a todos los creadores en mentirosos».",1:"Nunca pide abandonar las redes.",3:"Al contrario: escribe el texto porque confía en que SÍ pueden."}}
+    ]
+  }]
+}];
+
+/* ------------------ CONTENIDO EXTRA DEL USUARIO ------------------ */
+const CLAVE_EXTRA = "entrenaMenteExtra";
+function cargarExtra(){
+  try{ return JSON.parse(localStorage.getItem(CLAVE_EXTRA)) || {}; }catch(e){ return {}; }
+}
+function guardarExtra(d){ try{ localStorage.setItem(CLAVE_EXTRA, JSON.stringify(d)); }catch(e){} }
+let extra = cargarExtra();
+/* Mezcla del banco base + extra */
+function banco(nombre, base){
+  const ad = extra[nombre];
+  return Array.isArray(ad) && ad.length ? base.concat(ad) : base;
+}
+
+/* ------------------ ¿SE PUEDE GUARDAR EL AVANCE AQUÍ? ------------------ */
+let AVISO = null;
+try{
+  localStorage.setItem("__p__","1");
+  if(localStorage.getItem("__p__")!=="1") throw new Error("no persiste");
+  localStorage.removeItem("__p__");
+}catch(e){ AVISO = "bloqueado"; }
+try{ if(window.self !== window.top) AVISO = AVISO || "marco"; }catch(e){ AVISO = AVISO || "marco"; }
+if(!AVISO && location.protocol === "file:") AVISO = "archivo";
+const TEXTO_AVISO = {
+  marco:"Estás viendo la app dentro de otra página (vista previa). Aquí el avance NO se guarda: descarga el archivo y ábrelo en Safari.",
+  bloqueado:"Este navegador no está guardando datos. Revisa que no estés en Navegación privada.",
+  archivo:"Abriste el archivo directamente desde Archivos. Cada vez que se abre así, iOS puede tratarlo como una app nueva y el avance se pierde."
+};
+
+/* ------------------ ESTADO ------------------ */
+const CLAVE = "entrenaMenteV1";
+function cargarP(){
+  try{ return JSON.parse(localStorage.getItem(CLAVE)) || null; }catch(e){ return null; }
+}
+let P = cargarP() || {
+  dias:0, racha:0, ultima:null,
+  niveles:{calc:1, analogias:1},
+  punteros:{},           // rotación de cada banco para no repetir
+  historial:[],          // {d, f, c(%), t(tipo bloque), b(% o null), i(ideas o null)}
+  lecturas:{},           // {lecturaId:{estrellas, mejores}}
+  galeria:[]             // ideas favoritas {f, tipo, txt}
+};
+function guardarP(){ try{ localStorage.setItem(CLAVE, JSON.stringify(P)); }catch(e){} }
+
+/* ------------------ UTILIDADES ------------------ */
+const app = document.getElementById("app");
+function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("ver"); setTimeout(()=>t.classList.remove("ver"),2000); }
+function fechaISO(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function hoyStr(){ return fechaISO(new Date()); }
+function calendarioRacha(){
+  const letras=["D","L","M","M","J","V","S"];
+  const hechos = new Set(P.historial.map(h=>h.f));
+  const hoy = new Date();
+  let celdas="";
+  for(let i=6;i>=0;i--){
+    const d=new Date(hoy); d.setDate(d.getDate()-i);
+    const iso=fechaISO(d);
+    const hecho = hechos.has(iso);
+    const esHoy = i===0;
+    celdas += '<div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex:1">'+
+      '<span style="font-size:11px;color:var(--tinta2);font-weight:700">'+letras[d.getDay()]+'</span>'+
+      '<div style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;'+
+        (hecho?'background:linear-gradient(135deg,#FFA53D,#FF6B35)':'background:#E7EDEC')+
+        (esHoy?';box-shadow:0 0 0 2px '+(hecho?'#FF6B35':'var(--primario)'):'')+'">'+(hecho?'🔥':'')+'</div></div>';
+  }
+  return '<div style="display:flex;gap:3px">'+celdas+'</div>';
+}
+function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim(); }
+function sig(nombre, base){ /* siguiente elemento del banco en rotación */
+  const b = banco(nombre, base);
+  const i = (P.punteros[nombre]||0) % b.length;
+  P.punteros[nombre] = i+1;
+  return b[i];
+}
+function pintaEstrellas(n){ let s=""; for(let i=0;i<3;i++){ s+= i<n?"★":'<span class="off">★</span>'; } return '<span class="est">'+s+'</span>'; }
+function estrellasDe(p){ return p>=100?3:p>=80?2:p>=60?1:0; }
+
+/* Temporizador global reutilizable */
+let cron = {t:null};
+function pararCron(){ if(cron.t){ clearInterval(cron.t); cron.t=null; } }
+
+/* ------------------ GENERADOR DE CÁLCULO MENTAL ------------------ */
+function ri(a,b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function genCalc(nivel){
+  const tipo = ri(1,4);
+  if(nivel<=1){
+    if(tipo===1){ const a=ri(12,89), b=ri(11,99-a<11?10:Math.min(99-a? 99-a:11, 89)); const bb=ri(11, Math.max(11, 99-a)); return {q:a+" + "+bb, r:a+bb}; }
+    if(tipo===2){ const a=ri(30,99), b=ri(11,a-10); return {q:a+" − "+b, r:a-b}; }
+    if(tipo===3){ const a=ri(3,9), b=ri(3,9); return {q:a+" × "+b, r:a*b}; }
+    const b=ri(3,9), r=ri(3,9); return {q:(b*r)+" ÷ "+b, r:r};
+  }
+  if(nivel===2){
+    if(tipo===1){ const a=ri(11,25), b=ri(3,6), c=ri(5,20); return {q:a+" × "+b+" − "+c, r:a*b-c}; }
+    if(tipo===2){ const a=ri(15,60), b=ri(15,60), c=ri(10,40); return {q:a+" + "+b+" + "+c, r:a+b+c}; }
+    if(tipo===3){ const a=ri(4,12), b=ri(10,30); return {q:a+" × 10 + "+b, r:a*10+b}; }
+    const b=ri(3,8), r=ri(11,40); return {q:(b*r)+" ÷ "+b, r:r};
+  }
+  /* nivel 3: fracciones, porcentajes y decimales sencillos */
+  if(tipo===1){ const n=[24,36,48,60,80,120][ri(0,5)]; return {q:"La mitad de "+n, r:n/2}; }
+  if(tipo===2){ const n=[40,80,120,160,200,240][ri(0,5)]; return {q:"¼ de "+n, r:n/4}; }
+  if(tipo===3){ const n=[50,120,150,200,250,300][ri(0,5)]; const p=[10,25,50][ri(0,2)]; return {q:p+"% de "+n, r:n*p/100}; }
+  const n=[8,12,16,20,24,28][ri(0,5)]; return {q:"¾ de "+n, r:n*3/4};
+}
+
+/* ------------------ NAVEGACIÓN ------------------ */
+let vista={p:"inicio"};
+let S=null; /* sesión activa */
+function ir(p, extraV){ pararCron(); vista=Object.assign({p:p}, extraV||{}); render(); }
+function salirSesion(){
+  if(confirm("¿Salir de la sesión de hoy?\nNo se guardará este avance, pero puedes volver a intentarlo cuando quieras.")){
+    ir("inicio");
+  }
+}
+
+/* ------------------ PANTALLA: INICIO ------------------ */
+function pInicio(){
+  const dia = P.dias+1;
+  const fase = P.dias<60?"Mes 1–2 · Explorador 🧭":P.dias<120?"Mes 3–4 · Aventurero 🚀":"Mes 5–6 · Maestro 🧠";
+  const tipos=["Matemáticas 🔢","Verbal 🗣️","Creatividad 🎨"];
+  const bloqueHoy = tipos[P.dias % 3];
+  let hechaHoy = P.ultima === hoyStr();
+  let html = '<h1>🧠 Entrena tu Mente</h1><p class="sub">'+fase+'</p>';
+  html += '<div class="panel" style="padding:14px 16px">'+
+    '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">'+
+      '<div><div style="font-size:30px;font-weight:800;line-height:1;font-family:ui-rounded,sans-serif">'+P.racha+'</div>'+
+      '<div style="font-size:12.5px;color:var(--tinta2)">día'+(P.racha===1?'':'s')+' seguido'+(P.racha===1?'':'s')+'</div></div>'+
+      '<div style="font-size:36px">'+(P.racha>=1?'🔥':'💤')+'</div>'+
+    '</div>'+ calendarioRacha() + '</div>';
+  if(AVISO){
+    html += '<div class="feedback mal" style="margin-bottom:14px"><b>⚠️ El avance podría no guardarse</b>'+
+      esc(TEXTO_AVISO[AVISO])+
+      '<div class="exp"><button class="btn sec" style="margin-top:0" onclick="ir(\'respaldo\')">Ver cómo solucionarlo 🛟</button></div></div>';
+  }
+  html += '<button class="hoy" onclick="iniciarSesion()">'+
+    '<div class="t">'+(hechaHoy?'Sesión de hoy ✅ (repetir)':'Sesión de hoy →')+'</div>'+
+    '<div class="s">Día '+Math.min(dia,180)+' de 180 · unos 20 minutos</div>'+
+    '<div class="chips"><span class="chip">⚡ Cálculo rápido</span><span class="chip">'+bloqueHoy+'</span><span class="chip">✨ Chispa creativa</span></div></button>';
+  html += '<div class="eyebrow">Práctica libre</div>';
+  const mods=[
+   ["📖","Lectura","Textos con preguntas y explicación","var(--lect)","lecturaNiveles"],
+   ["🔢","Matemáticas","Cálculo, patrones, problemas, número meta","var(--mate)","mateMenu"],
+   ["🗣️","Verbal","Analogías, intrusos, definiciones","var(--verbal)","verbalMenu"],
+   ["🎨","Creatividad","Ideas, historias, acertijos laterales","var(--crea)","creaMenu"],
+   ["📈","Mi evolución","Avance, gráficas e ideas guardadas","#7A8A91","evolucion"]
+  ];
+  mods.forEach(m=>{
+    html += '<button class="mod" onclick="ir(\''+m[4]+'\')"><div class="badge" style="background:'+m[3]+'">'+m[0]+'</div>'+
+      '<div class="info"><b>'+m[1]+'</b><span>'+m[2]+'</span></div><span>›</span></button>';
+  });
+  app.innerHTML = html;
+}
+
+/* ------------------ SESIÓN DIARIA ------------------ */
+function iniciarSesion(){
+  S = {fase:"calc", calcTotal:8, calcIdx:0, calcOk:0, seguidos:0, bajado:false,
+       tipoBloque:P.dias%3, bloqueIdx:0, bloqueOk:0, bloqueTot:0, bloqueItems:null,
+       ideas:0, resp:null, tarea:null};
+  siguienteCalc();
+}
+function siguienteCalc(){
+  if(S.calcIdx >= S.calcTotal){ prepararBloque(); return; }
+  S.tarea = genCalc(P.niveles.calc);
+  S.entrada = ""; S.resp = null; S.tRest = TIEMPO_CALC;
+  vista = {p:"calc"};
+  render();
+  pararCron();
+  cron.t = setInterval(()=>{
+    S.tRest--;
+    const b=document.getElementById("tbar");
+    if(b) b.style.width=(S.tRest/TIEMPO_CALC*100)+"%";
+    if(S.tRest<=0){ pararCron(); calificarCalc(false, true); }
+  },1000);
+}
+function pCalc(){
+  const enSesion = !!S.calcTotal;
+  let html = (enSesion?'<div class="filahead"><div class="eyebrow" style="margin:0">Sesión · Cálculo rápido '+(S.calcIdx+1)+'/'+S.calcTotal+' · Nivel '+P.niveles.calc+'</div><button class="xsalir" onclick="salirSesion()">✕</button></div>'
+                     :'<button class="volver" onclick="ir(\'mateMenu\')">‹ Matemáticas</button><div class="eyebrow">Cálculo cronometrado · Nivel '+P.niveles.calc+'</div>');
+  html += '<div class="timerbar"><div class="llena" id="tbar" style="width:'+(S.tRest/TIEMPO_CALC*100)+'%"></div></div>';
+  html += '<div class="panel"><p class="pregunta" style="font-size:30px;text-align:center;">'+S.tarea.q+' = ?</p>';
+  html += '<div class="display">'+(S.entrada===""?"&nbsp;":esc(S.entrada))+'</div>';
+  if(S.resp===null){
+    html += '<div class="teclado">';
+    ["7","8","9","4","5","6","1","2","3",".","0","⌫"].forEach(k=>{
+      html += '<button class="tecla'+(k==="⌫"?" borra":"")+'" onclick="tecla(\''+k+'\')">'+k+'</button>';
+    });
+    html += '</div><button class="btn prim" onclick="calificarCalc(true,false)">Comprobar ✓</button>';
+  } else {
+    const bien = S.resp==="ok";
+    html += bien
+      ? '<div class="feedback bien"><b>✅ ¡Correcto!</b></div>'
+      : '<div class="feedback mal"><b>'+(S.resp==="tiempo"?"⏰ Se acabó el tiempo":"Todavía no 🤏")+'</b>La respuesta era <b style="display:inline">'+S.tarea.r+'</b>.'+(S.bajadoAviso?'<div class="exp">Bajamos un nivel para agarrar ritmo. ¡Se vale!</div>':'')+'</div>';
+    html += '<button class="btn prim" onclick="'+(S.calcTotal?'S.calcIdx++;siguienteCalc()':'siguienteCalcLibre()')+'">Siguiente →</button>';
+  }
+  html += '</div>';
+  app.innerHTML = html;
+}
+function tecla(k){
+  if(S.resp!==null) return;
+  if(k==="⌫") S.entrada = S.entrada.slice(0,-1);
+  else if(S.entrada.length<7) S.entrada += k;
+  render();
+}
+function calificarCalc(manual, porTiempo){
+  pararCron();
+  S.bajadoAviso=false;
+  const val = parseFloat(S.entrada);
+  const bien = !porTiempo && !isNaN(val) && Math.abs(val - S.tarea.r) < 0.001;
+  if(bien){ S.calcOk = (S.calcOk||0)+1; S.seguidos = 0; S.resp="ok"; }
+  else{
+    S.resp = porTiempo ? "tiempo" : "mal";
+    S.seguidos = (S.seguidos||0)+1;
+    if(S.seguidos>=3 && P.niveles.calc>1){ P.niveles.calc--; S.seguidos=0; S.bajadoAviso=true; guardarP(); }
+  }
+  render();
+}
+
+/* --- Bloque del día --- */
+function prepararBloque(){
+  const t = S.tipoBloque;
+  if(t===0){ /* matemáticas */
+    S.bloqueItems = [
+      {k:"patron", d:sig("patrones", BANCO_PATRONES)},
+      {k:"patron", d:sig("patrones", BANCO_PATRONES)},
+      {k:"problema", d:sig("problemas", BANCO_PROBLEMAS)},
+      {k:"problema", d:sig("problemas", BANCO_PROBLEMAS)},
+      (P.dias%2===0? {k:"estimacion", d:sig("estimacion", BANCO_ESTIMACION)} : {k:"meta", d:sig("meta", BANCO_META)})
+    ];
+  } else if(t===1){ /* verbal */
+    const nivelA = Math.min(P.niveles.analogias,3)-1;
+    const bancoA = banco("analogias"+(nivelA+1), BANCO_ANALOGIAS[nivelA]);
+    S.bloqueItems = [
+      {k:"analogia", d:sig("ana"+nivelA, bancoA)},
+      {k:"analogia", d:sig("ana"+nivelA, bancoA)},
+      {k:"intruso", d:sig("intruso", BANCO_INTRUSO)},
+      {k:"definicion", d:sig("definicion", BANCO_DEFINICION)},
+      {k:"minitexto", d:sig("minitextos", BANCO_MINITEXTOS)}
+    ];
+  } else { /* creatividad */
+    const rot = Math.floor(P.dias/3) % 4;
+    S.bloqueItems = [ [{k:"usos"},{k:"tres"},{k:"scamper"},{k:"acertijo"}][rot] ];
+  }
+  S.bloqueIdx=0; S.bloqueOk=0; S.bloqueTot=0;
+  mostrarItemBloque();
+}
+function mostrarItemBloque(){
+  if(S.bloqueIdx >= S.bloqueItems.length){ prepararChispa(); return; }
+  const it = S.bloqueItems[S.bloqueIdx];
+  S.item = it; S.resp=null; S.entrada=""; S.sub=0; S.subOk=0;
+  if(it.k==="usos"){ it.d = sig("usos", BANCO_USOS); S.listaIdeas=[]; S.tRest=120; }
+  if(it.k==="tres"){ it.d = sig("tres", BANCO_TRES); }
+  if(it.k==="scamper"){ it.d = sig("scamper", BANCO_SCAMPER); it.pr = SCAMPER_PROMPTS.slice().sort(()=>Math.random()-.5).slice(0,3); }
+  if(it.k==="acertijo"){ it.d = sig("acertijos", BANCO_ACERTIJOS); S.pistasVistas=0; S.verSol=false; }
+  vista={p:"bloque"};
+  render();
+  if(it.k==="usos"){
+    pararCron();
+    cron.t=setInterval(()=>{ S.tRest--; const e=document.getElementById("crono"); if(e) e.textContent=S.tRest+" s";
+      if(S.tRest<=0){ pararCron(); S.tiempoFuera=true; render(); } },1000);
+  }
+}
+function tituloItem(k){
+  return {patron:"Patrones 🔍",problema:"Problema aplicado 🧮",estimacion:"Estimación 🎯",meta:"Número meta 🎲",
+          analogia:"Analogías 🔗",intruso:"El intruso 🕵️",definicion:"Adivina la palabra 💬",minitexto:"Mini lectura 📖",
+          usos:"Usos alternativos ⚡",tres:"Historia con 3 palabras ✍️",scamper:"Rediseña el objeto 🛠️",acertijo:"Acertijo lateral 🧩"}[k]||k;
+}
+function cabecera(){
+  const enSesion = S.calcTotal;
+  if(enSesion) return '<div class="filahead"><div class="eyebrow" style="margin:0">Sesión · '+tituloItem(S.item.k)+'</div><button class="xsalir" onclick="salirSesion()">✕</button></div>';
+  return '<button class="volver" onclick="ir(\''+S.menuOrigen+'\')">‹ Volver</button><div class="eyebrow">'+tituloItem(S.item.k)+'</div>';
+}
+function pBloque(){
+  const it=S.item, d=it.d;
+  let html = cabecera() + '<div class="panel">';
+  /* ----- MC genéricos ----- */
+  if(it.k==="patron"||it.k==="estimacion"||it.k==="analogia"||it.k==="intruso"){
+    const opts = it.k==="patron"? d.opts : it.k==="intruso"? d.items : d.opts;
+    const preg = it.k==="patron"? "¿Qué número sigue?<br><b style='font-size:24px'>"+esc(d.sec)+"</b>"
+              : it.k==="intruso"? "¿Cuál NO pertenece al grupo… y por qué?" : esc(d.q);
+    html += '<p class="pregunta">'+preg+'</p>';
+    opts.forEach((o,i)=>{
+      let cls="opcion";
+      if(S.resp!==null){
+        if(i===d.ok) cls+=" correcta";
+        else if(i===S.eleccion) cls+=(d.alt&&d.alt.includes(i))?" correcta":" incorrecta";
+        else cls+=" apagada";
+      }
+      html += '<button class="'+cls+'" onclick="respMC('+i+')">'+esc(o)+'</button>';
+    });
+    if(S.resp!==null){
+      const acerto = S.eleccion===d.ok || (d.alt&&d.alt.includes(S.eleccion));
+      html += '<div class="feedback '+(acerto?'bien':'mal')+'"><b>'+(acerto?'✅ ¡Bien pensado!':'Todavía no 🤏')+'</b>'+esc(d.exp)+
+        (d.altExp?'<div class="exp">'+esc(d.altExp)+'</div>':'')+'</div>';
+      html += botonSiguiente();
+    }
+  }
+  /* ----- problema (numérico) ----- */
+  else if(it.k==="problema"){
+    html += '<p class="pregunta">'+esc(d.q)+'</p><div class="display">'+(S.entrada===""?"&nbsp;":esc(S.entrada))+'</div>';
+    if(S.resp===null){
+      html += '<div class="teclado">';
+      ["7","8","9","4","5","6","1","2","3",".","0","⌫"].forEach(k=>{ html+='<button class="tecla'+(k==="⌫"?" borra":"")+'" onclick="tecla(\''+k+'\')">'+k+'</button>'; });
+      html += '</div><button class="btn prim" onclick="respNum()">Comprobar ✓</button>';
+    } else {
+      const bien=S.resp==="ok";
+      html += '<div class="feedback '+(bien?'bien':'mal')+'"><b>'+(bien?'✅ ¡Correcto!':'Todavía no 🤏')+'</b>La respuesta es <b style="display:inline">'+d.resp+'</b>.<div class="exp">'+esc(d.exp)+'</div></div>'+botonSiguiente();
+    }
+  }
+  /* ----- número meta ----- */
+  else if(it.k==="meta"){
+    html += '<p class="pregunta">Usa los CUATRO números, una vez cada uno, con + − × ÷ y paréntesis para formar <b>'+d.meta+'</b>.</p>';
+    html += '<div class="display">'+(S.entrada===""?"&nbsp;":esc(S.entrada))+'</div>';
+    html += '<div class="chipzone">';
+    d.nums.forEach((n,i)=>{ html+='<button class="nchip num'+(S["usado"+i]?" usado":"")+'" onclick="metaNum('+i+')">'+n+'</button>'; });
+    html += '</div><div class="chipzone">';
+    [["+","+"],["−","-"],["×","*"],["÷","/"],["(","("],[")",")"],["⌫","del"],["Limpiar","clr"]].forEach(o=>{
+      html+='<button class="nchip" onclick="metaOp(\''+o[1]+'\')">'+o[0]+'</button>';
+    });
+    html += '</div>';
+    if(S.resp===null){
+      html += '<button class="btn prim" onclick="metaComprobar()">Comprobar ✓</button>';
+      html += '<button class="btn fantasma" onclick="S.resp=\'rendido\';render()">Ver una solución</button>';
+    } else {
+      const bien=S.resp==="ok";
+      html += '<div class="feedback '+(bien?'bien':'info')+'"><b>'+(bien?'🎯 ¡Meta lograda!':'Una posible solución:')+'</b>'+
+        (bien?'Y seguramente hay más caminos: eso es flexibilidad mental.':'<b style="display:inline">'+esc(d.sol)+' = '+d.meta+'</b> ¿Se te ocurre otro camino distinto?')+'</div>'+botonSiguiente();
+    }
+  }
+  /* ----- definición inversa ----- */
+  else if(it.k==="definicion"){
+    html += '<p class="pregunta">'+esc(d.def)+'</p>';
+    if(S.resp===null){
+      html += '<input type="text" id="txtdef" placeholder="Escribe la palabra…" autocomplete="off">'+
+        '<button class="btn prim" onclick="respDef()">Comprobar ✓</button>'+
+        (S.pistaVista?'<div class="feedback info"><b>Pista 💡</b>'+esc(d.pista)+'</div>':'<button class="btn fantasma" onclick="S.pistaVista=true;render()">Ver pista 💡</button>');
+    } else {
+      const bien=S.resp==="ok";
+      html += '<div class="feedback '+(bien?'bien':'mal')+'"><b>'+(bien?'✅ ¡Exacto!':'Casi 🤏')+'</b>La palabra era <b style="display:inline">'+esc(d.acepta[0])+'</b>.</div>'+botonSiguiente();
+    }
+  }
+  /* ----- minitexto (2 preguntas) ----- */
+  else if(it.k==="minitexto"){
+    const pr = d.pregs[S.sub];
+    html += '<div class="texto"><p>'+esc(d.texto)+'</p></div><hr style="border:none;border-top:1px dashed var(--borde);margin:8px 0 14px">';
+    html += '<p class="pregunta">'+esc(pr.q)+'</p>';
+    pr.opts.forEach((o,i)=>{
+      let cls="opcion";
+      if(S.resp!==null){ if(i===pr.ok)cls+=" correcta"; else if(i===S.eleccion)cls+=" incorrecta"; else cls+=" apagada"; }
+      html += '<button class="'+cls+'" onclick="respMini('+i+')">'+esc(o)+'</button>';
+    });
+    if(S.resp!==null){
+      const bien=S.eleccion===pr.ok;
+      html += '<div class="feedback '+(bien?'bien':'mal')+'"><b>'+(bien?'✅ ¡Correcto!':'Todavía no 🤏')+'</b>'+esc(pr.exp)+'</div>';
+      html += '<button class="btn prim" onclick="miniSig()">'+(S.sub<d.pregs.length-1?'Siguiente pregunta →':'Continuar →')+'</button>';
+    }
+  }
+  /* ----- usos alternativos ----- */
+  else if(it.k==="usos"){
+    html += '<p class="pregunta">⏱️ <span id="crono">'+S.tRest+' s</span> · ¿Para qué OTRAS cosas podría servir <b>'+esc(d)+'</b>?</p>'+
+      '<p class="sub">Escribe todas las ideas que puedas. Las locas también cuentan: ahí vive lo original.</p>';
+    if(!S.tiempoFuera){
+      html += '<input type="text" id="txtidea" placeholder="Una idea…" autocomplete="off">'+
+        '<button class="btn sec" onclick="agregarIdea()">Agregar idea +</button>';
+    }
+    S.listaIdeas.forEach((idea,i)=>{
+      html += '<div class="idea"><span>'+esc(idea.t)+'</span><button onclick="favIdea('+i+')">'+(idea.f?'⭐':'☆')+'</button></div>';
+    });
+    if(S.tiempoFuera){
+      html += '<div class="feedback bien"><b>⚡ '+S.listaIdeas.length+' ideas en 2 minutos</b>Toca ☆ para marcar tus favoritas (las más originales): se guardarán en tu galería.</div>';
+      html += '<button class="btn prim" onclick="cerrarUsos()">Continuar →</button>';
+    } else if(S.listaIdeas.length){
+      html += '<button class="btn fantasma" onclick="pararCron();S.tiempoFuera=true;render()">Terminar antes</button>';
+    }
+  }
+  /* ----- historia 3 palabras ----- */
+  else if(it.k==="tres"){
+    html += '<p class="pregunta">Escribe una mini-historia (4–6 líneas) que use estas tres palabras:</p>'+
+      '<p style="text-align:center;font-size:19px;font-weight:800">'+d.map(esc).join(' · ')+'</p>'+
+      '<textarea id="txthist" placeholder="Había una vez…"></textarea>';
+    if(S.resp==="falta"){ html += '<div class="feedback mal"><b>Te faltó usar:</b>'+esc(S.faltan.join(", "))+'</div>'; }
+    if(S.resp==="ok"){ html += '<div class="feedback bien"><b>✍️ ¡Las tres palabras, unidas!</b>Conectar cosas que no se parecen es el corazón de la creatividad. ¿La guardamos en tu galería?</div>'+
+      '<div class="fila"><button class="btn sec" onclick="guardarHistoria()">Guardar ⭐</button><button class="btn prim" onclick="itemListo(null)">Continuar →</button></div>'; }
+    else html += '<button class="btn prim" onclick="revisarHistoria()">Revisar mi historia ✓</button>';
+  }
+  /* ----- SCAMPER ----- */
+  else if(it.k==="scamper"){
+    html += '<p class="pregunta">Rediseña: <b>'+esc(d)+'</b></p><p class="sub">Responde al menos una; las tres, mejor.</p>';
+    it.pr.forEach((p,i)=>{
+      html += '<div class="eyebrow">'+esc(p[0])+'</div><p style="margin:0 0 6px;font-size:15px;color:var(--tinta2)">'+esc(p[1])+'</p>'+
+        '<input type="text" id="sc'+i+'" autocomplete="off" style="margin-bottom:10px">';
+    });
+    if(S.resp==="vacio") html += '<div class="feedback mal"><b>Escribe al menos una idea</b>No hay ideas malas en esta parte: anota lo primero que se te ocurra.</div>';
+    html += '<button class="btn prim" onclick="cerrarScamper()">Listo ✓</button>';
+  }
+  /* ----- acertijo lateral ----- */
+  else if(it.k==="acertijo"){
+    html += '<p class="pregunta">'+esc(d.q)+'</p>'+
+      '<p class="sub">Pista de oro: pregúntate «¿qué estoy suponiendo sin que me lo hayan dicho?»</p>';
+    for(let i=0;i<S.pistasVistas;i++){ html += '<div class="feedback info"><b>Pista '+(i+1)+' 💡</b>'+esc(d.pistas[i])+'</div>'; }
+    if(!S.verSol){
+      if(S.pistasVistas<d.pistas.length) html += '<button class="btn sec" onclick="S.pistasVistas++;render()">Ver pista '+(S.pistasVistas+1)+' 💡</button>';
+      html += '<button class="btn prim" onclick="S.verSol=true;render()">Ver la solución</button>';
+    } else {
+      html += '<div class="feedback bien"><b>🧩 Solución</b>'+esc(d.sol)+'</div>'+
+        '<div class="fila"><button class="btn sec" onclick="itemListo(true)">¡Lo resolví! 🙌</button><button class="btn prim" onclick="itemListo(null)">Me ganó 😅</button></div>';
+    }
+  }
+  html += '</div>';
+  app.innerHTML = html;
+}
+function botonSiguiente(){
+  return '<button class="btn prim" onclick="itemSiguiente()">Siguiente →</button>';
+}
+/* respuestas del bloque */
+function respMC(i){
+  if(S.resp!==null) return;
+  S.eleccion=i; S.resp="v";
+  const d=S.item.d;
+  const bien = i===d.ok || (d.alt&&d.alt.includes(i));
+  S.bloqueTot++; if(bien) S.bloqueOk++;
+  render();
+}
+function respNum(){
+  if(S.resp!==null) return;
+  const v=parseFloat(S.entrada);
+  const bien=!isNaN(v)&&Math.abs(v-S.item.d.resp)<0.001;
+  S.resp=bien?"ok":"mal"; S.bloqueTot++; if(bien) S.bloqueOk++;
+  render();
+}
+function respDef(){
+  const v=norm(document.getElementById("txtdef").value);
+  if(!v) return;
+  const bien=S.item.d.acepta.some(a=>norm(a)===v);
+  S.resp=bien?"ok":"mal"; S.bloqueTot++; if(bien) S.bloqueOk++;
+  render();
+}
+function respMini(i){
+  if(S.resp!==null) return;
+  S.eleccion=i; S.resp="v";
+  const pr=S.item.d.pregs[S.sub];
+  S.bloqueTot++; if(i===pr.ok) S.bloqueOk++;
+  render();
+}
+function miniSig(){
+  if(S.sub < S.item.d.pregs.length-1){ S.sub++; S.resp=null; S.eleccion=null; render(); }
+  else itemSiguiente();
+}
+/* número meta */
+function metaNum(i){ if(S.resp!==null||S["usado"+i])return; S["usado"+i]=true; S.entrada+=S.item.d.nums[i]; render(); }
+function metaOp(o){
+  if(S.resp!==null) return;
+  if(o==="clr"){ S.entrada=""; S.item.d.nums.forEach((_,i)=>S["usado"+i]=false); }
+  else if(o==="del"){
+    const ult=S.entrada.match(/(\d+|.)$/);
+    if(ult){ const tok=ult[0]; S.entrada=S.entrada.slice(0,-tok.length);
+      if(/^\d+$/.test(tok)){ for(let i=S.item.d.nums.length-1;i>=0;i--){ if(S["usado"+i]&&String(S.item.d.nums[i])===tok){ S["usado"+i]=false; break; } } } }
+  }
+  else S.entrada+=o;
+  render();
+}
+function metaComprobar(){
+  const e=S.entrada;
+  if(!/^[\d+\-*/(). ]+$/.test(e)||!e.trim()){ toast("Usa los números y + − × ÷"); return; }
+  const usados=(e.match(/\d+/g)||[]).map(Number).sort((a,b)=>a-b);
+  const deben=S.item.d.nums.slice().sort((a,b)=>a-b);
+  if(usados.length!==4||usados.some((n,i)=>n!==deben[i])){ toast("Debes usar los cuatro números, una vez cada uno"); return; }
+  let val; try{ val=Function('"use strict";return('+e+')')(); }catch(err){ toast("Revisa los paréntesis"); return; }
+  if(Math.abs(val-S.item.d.meta)<0.001){ S.resp="ok"; S.bloqueTot++; S.bloqueOk++; }
+  else{ toast("Eso da "+val+". ¡Sigue intentando!"); return; }
+  render();
+}
+/* creatividad */
+function agregarIdea(){
+  const e=document.getElementById("txtidea"); const v=e.value.trim();
+  if(!v) return;
+  S.listaIdeas.push({t:v,f:false}); e.value=""; render();
+  const e2=document.getElementById("txtidea"); if(e2) e2.focus();
+}
+function favIdea(i){ S.listaIdeas[i].f=!S.listaIdeas[i].f; render(); }
+function cerrarUsos(){
+  S.ideas += S.listaIdeas.length;
+  S.listaIdeas.filter(x=>x.f).forEach(x=>P.galeria.push({f:hoyStr(),tipo:"Uso de "+S.item.d,txt:x.t}));
+  guardarP();
+  itemListo(null);
+}
+function revisarHistoria(){
+  const t=norm(document.getElementById("txthist").value);
+  const faltan=S.item.d.filter(w=>!t.includes(norm(w)));
+  if(!t){ S.resp="falta"; S.faltan=S.item.d.slice(); }
+  else if(faltan.length){ S.resp="falta"; S.faltan=faltan; }
+  else { S.resp="ok"; S.historia=document.getElementById("txthist").value; S.ideas+=1; }
+  render();
+}
+function guardarHistoria(){
+  P.galeria.push({f:hoyStr(),tipo:"Historia: "+S.item.d.join(" · "),txt:S.historia});
+  guardarP(); toast("Guardada en tu galería ⭐"); itemListo(null);
+}
+function cerrarScamper(){
+  const ideas=[0,1,2].map(i=>({p:S.item.pr[i][0],v:document.getElementById("sc"+i).value.trim()})).filter(x=>x.v);
+  if(!ideas.length){ S.resp="vacio"; render(); return; }
+  ideas.forEach(x=>P.galeria.push({f:hoyStr(),tipo:S.item.pr.find(p=>p[0]===x.p)[0]+" · "+S.item.d,txt:x.v}));
+  S.ideas+=ideas.length; guardarP(); itemListo(null);
+}
+function itemListo(resuelto){
+  if(resuelto===true){ S.bloqueTot++; S.bloqueOk++; }
+  itemSiguiente();
+}
+function itemSiguiente(){
+  pararCron();
+  if(S.calcTotal){ S.bloqueIdx++; mostrarItemBloque(); }
+  else{ mostrarItemBloque(); } /* práctica libre: repite tipo */
+}
+
+/* --- Chispa creativa final --- */
+function prepararChispa(){
+  if(!S.calcTotal){ ir(S.menuOrigen||"inicio"); return; }
+  S.chispa = sig("quepasaria", BANCO_QUEPASARIA);
+  vista={p:"chispa"}; render();
+}
+function pChispa(){
+  let html = '<div class="filahead"><div class="eyebrow" style="margin:0">Sesión · Chispa creativa ✨</div><button class="xsalir" onclick="salirSesion()">✕</button></div><div class="panel">'+
+    '<p class="pregunta">¿Qué pasaría si '+esc(S.chispa)+'?</p>'+
+    '<p class="sub">Piensa en cadena: una consecuencia lleva a otra. Escribe al menos una.</p>';
+  ["Primera consecuencia…","Y eso provocaría…","Y entonces…"].forEach((ph,i)=>{
+    html += '<input type="text" id="ch'+i+'" placeholder="'+ph+'" autocomplete="off" style="margin-bottom:10px">';
+  });
+  if(S.resp==="vacio") html+='<div class="feedback mal"><b>Escribe al menos la primera</b>Cualquier idea sirve para arrancar.</div>';
+  html += '<button class="btn prim" onclick="cerrarChispa()">Terminar sesión ✓</button></div>';
+  app.innerHTML = html;
+}
+function cerrarChispa(){
+  const resp=[0,1,2].map(i=>document.getElementById("ch"+i).value.trim()).filter(Boolean);
+  if(!resp.length){ S.resp="vacio"; render(); return; }
+  P.galeria.push({f:hoyStr(),tipo:"¿Qué pasaría si "+S.chispa+"?",txt:resp.join(" → ")});
+  S.ideas += resp.length;
+  finalizarSesion();
+}
+function finalizarSesion(){
+  const calcPct = Math.round(S.calcOk/S.calcTotal*100);
+  const bloquePct = S.bloqueTot? Math.round(S.bloqueOk/S.bloqueTot*100) : null;
+  /* escalamiento persistente */
+  if(calcPct>=80 && P.niveles.calc<3){ P.niveles.calc++; S.subioCalc=true; }
+  if(S.tipoBloque===1 && bloquePct!==null && bloquePct>=80 && P.niveles.analogias<3){ P.niveles.analogias++; S.subioVerbal=true; }
+  if(S.tipoBloque===1 && bloquePct!==null && bloquePct<40 && P.niveles.analogias>1){ P.niveles.analogias--; }
+  /* día y racha */
+  const hoy=hoyStr();
+  if(P.ultima!==hoy){
+    const ayer=new Date(); ayer.setDate(ayer.getDate()-1);
+    const ayerStr=fechaISO(ayer);
+    P.racha = (P.ultima===ayerStr)? P.racha+1 : 1;
+    P.dias = Math.min(P.dias+1,180);
+    P.ultima = hoy;
+  }
+  P.historial.push({d:P.dias,f:hoy,c:calcPct,t:S.tipoBloque,b:bloquePct,i:S.ideas||null});
+  if(P.historial.length>200) P.historial=P.historial.slice(-200);
+  guardarP();
+  vista={p:"fin"}; render();
+}
+function pFin(){
+  const h=P.historial[P.historial.length-1];
+  const tipos=["Matemáticas","Verbal","Creatividad"];
+  let html = '<div class="panel" style="text-align:center;padding:26px 18px">'+
+    '<div style="font-size:52px">'+(h.c>=80?"🏆":h.c>=60?"🌟":"💪")+'</div>'+
+    '<h2>¡Sesión '+h.d+' completada!</h2>'+
+    '<p class="sub">Racha: '+P.racha+' día'+(P.racha===1?'':'s')+' seguido'+(P.racha===1?'':'s')+' 🔥</p>'+
+    '<div class="statgrid" style="text-align:center">'+
+    '<div class="stat"><div class="n">'+h.c+'%</div><div class="l">Cálculo rápido</div></div>'+
+    '<div class="stat"><div class="n">'+(h.b!==null?h.b+'%':(h.i||0)+' 💡')+'</div><div class="l">'+tipos[h.t]+'</div></div></div>';
+  if(S.subioCalc) html += '<div class="feedback bien"><b>⬆️ ¡Subiste a nivel '+P.niveles.calc+' de cálculo!</b></div>';
+  if(S.subioVerbal) html += '<div class="feedback bien"><b>⬆️ ¡Analogías nivel '+P.niveles.analogias+'!</b></div>';
+  if(AVISO || P.dias % 7 === 0){
+    html += '<div class="feedback info"><b>🛟 Comparte tu avance</b>'+
+      (AVISO?'Este dispositivo no está guardando el avance solo.':'Cada semana conviene mandar tu avance.')+
+      '<div class="exp fila"><button class="btn sec" style="margin-top:0" onclick="enviarPorWhatsApp()">Enviar por WhatsApp 📲</button>'+
+      '<button class="btn fantasma" style="margin-top:0" onclick="ir(\'respaldo\')">Más opciones</button></div></div>';
+  }
+  html += '<button class="btn prim" onclick="ir(\'evolucion\')">Ver mi evolución 📈</button>'+
+    '<button class="btn sec" onclick="ir(\'inicio\')">Ir al inicio</button></div>';
+  app.innerHTML = html;
+}
+
+/* ------------------ PRÁCTICA LIBRE ------------------ */
+function menuGen(titulo, color, items){
+  let html = '<button class="volver" onclick="ir(\'inicio\')">‹ Inicio</button><h1>'+titulo+'</h1><div style="margin-top:12px">';
+  items.forEach(m=>{
+    html += '<button class="mod" onclick="'+m[2]+'"><div class="badge" style="background:'+color+'">'+m[0].slice(0,2)+'</div>'+
+      '<div class="info"><b>'+m[0].slice(2)+'</b><span>'+m[1]+'</span></div><span>›</span></button>';
+  });
+  app.innerHTML = html+'</div>';
+}
+function pMateMenu(){
+  menuGen("🔢 Matemáticas","var(--mate)",[
+   ["⚡ Cálculo cronometrado","30 s por operación · nivel "+P.niveles.calc,"libreCalc()"],
+   ["🔍 Patrones y secuencias","¿Qué número sigue?","libre('patron','mateMenu')"],
+   ["🧮 Problemas aplicados","Dinero, recetas, tiempo…","libre('problema','mateMenu')"],
+   ["🎯 Estimación","Calcula «a ojo» y luego exacto","libre('estimacion','mateMenu')"],
+   ["🎲 Número meta","Cuatro números, una meta","libre('meta','mateMenu')"]
+  ]);
+}
+function pVerbalMenu(){
+  menuGen("🗣️ Verbal","var(--verbal)",[
+   ["🔗 Analogías","Nivel "+P.niveles.analogias+" de 3","libre('analogia','verbalMenu')"],
+   ["🕵️ El intruso","¿Cuál no pertenece y por qué?","libre('intruso','verbalMenu')"],
+   ["💬 Adivina la palabra","Definición inversa","libre('definicion','verbalMenu')"],
+   ["📊 Palabras precisas","Sinónimos, antónimos e intensidad","libre('palabras','verbalMenu')"],
+   ["📖 Mini lecturas","Texto corto, pregunta literal + inferencia","libre('minitexto','verbalMenu')"]
+  ]);
+}
+function pCreaMenu(){
+  menuGen("🎨 Creatividad","var(--crea)",[
+   ["⚡ Usos alternativos","2 minutos, todas las ideas que puedas","libre('usos','creaMenu')"],
+   ["✍️ Historia con 3 palabras","Une lo que no se parece","libre('tres','creaMenu')"],
+   ["🛠️ Rediseña el objeto","Método SCAMPER","libre('scamper','creaMenu')"],
+   ["🧩 Acertijos laterales","Rompe el supuesto oculto","libre('acertijo','creaMenu')"],
+   ["✨ ¿Qué pasaría si…?","Consecuencias en cadena","libreChispa()"]
+  ]);
+}
+function libre(tipo, origen){
+  S = {calcTotal:0, bloqueOk:0, bloqueTot:0, ideas:0, menuOrigen:origen,
+       bloqueItems:[{k:tipo==="palabras"?"analogia":tipo}], bloqueIdx:0};
+  if(tipo==="palabras"){ S.bloqueItems=[{k:"analogia", d:sig("palabras",BANCO_PALABRAS)}]; S.esPalabras=true; }
+  S.libreTipo=tipo;
+  mostrarItemLibre();
+}
+function mostrarItemLibre(){
+  const tipo=S.libreTipo;
+  let it;
+  if(tipo==="palabras") it={k:"analogia", d:sig("palabras",BANCO_PALABRAS)};
+  else if(tipo==="analogia"){ const n=P.niveles.analogias-1; it={k:"analogia", d:sig("ana"+n, banco("analogias"+(n+1),BANCO_ANALOGIAS[n]))}; }
+  else if(tipo==="patron") it={k:"patron", d:sig("patrones",BANCO_PATRONES)};
+  else if(tipo==="problema") it={k:"problema", d:sig("problemas",BANCO_PROBLEMAS)};
+  else if(tipo==="estimacion") it={k:"estimacion", d:sig("estimacion",BANCO_ESTIMACION)};
+  else if(tipo==="meta") it={k:"meta", d:sig("meta",BANCO_META)};
+  else if(tipo==="intruso") it={k:"intruso", d:sig("intruso",BANCO_INTRUSO)};
+  else if(tipo==="definicion") it={k:"definicion", d:sig("definicion",BANCO_DEFINICION)};
+  else if(tipo==="minitexto") it={k:"minitexto", d:sig("minitextos",BANCO_MINITEXTOS)};
+  else it={k:tipo};
+  S.item=it; S.resp=null; S.entrada=""; S.sub=0; S.eleccion=null; S.pistaVista=false;
+  if(it.k==="usos"){ it.d=sig("usos",BANCO_USOS); S.listaIdeas=[]; S.tRest=120; S.tiempoFuera=false; }
+  if(it.k==="tres"){ it.d=sig("tres",BANCO_TRES); }
+  if(it.k==="scamper"){ it.d=sig("scamper",BANCO_SCAMPER); it.pr=SCAMPER_PROMPTS.slice().sort(()=>Math.random()-.5).slice(0,3); }
+  if(it.k==="acertijo"){ it.d=sig("acertijos",BANCO_ACERTIJOS); S.pistasVistas=0; S.verSol=false; }
+  if(it.k==="meta"){ it.d.nums.forEach((_,i)=>S["usado"+i]=false); }
+  vista={p:"bloque"}; render();
+  if(it.k==="usos"){ pararCron(); cron.t=setInterval(()=>{ S.tRest--; const e=document.getElementById("crono"); if(e)e.textContent=S.tRest+" s"; if(S.tRest<=0){pararCron();S.tiempoFuera=true;render();} },1000); }
+  guardarP();
+}
+function libreCalc(){
+  S={calcTotal:0, calcOk:0, seguidos:0, menuOrigen:"mateMenu"};
+  siguienteCalcLibre();
+}
+function siguienteCalcLibre(){
+  S.tarea=genCalc(P.niveles.calc); S.entrada=""; S.resp=null; S.tRest=TIEMPO_CALC;
+  vista={p:"calc"}; render();
+  pararCron();
+  cron.t=setInterval(()=>{ S.tRest--; const b=document.getElementById("tbar"); if(b)b.style.width=(S.tRest/TIEMPO_CALC*100)+"%"; if(S.tRest<=0){pararCron();calificarCalc(false,true);} },1000);
+}
+function libreChispa(){
+  S={calcTotal:8, tipoBloque:2, ideas:0, calcOk:8, seguidos:0, menuOrigen:"creaMenu"}; /* reutiliza chispa */
+  S.calcTotal=0; S.menuOrigen="creaMenu";
+  S.chispa=sig("quepasaria",BANCO_QUEPASARIA);
+  vista={p:"chispaLibre"}; render();
+}
+function pChispaLibre(){
+  let html='<button class="volver" onclick="ir(\'creaMenu\')">‹ Creatividad</button><div class="panel">'+
+    '<p class="pregunta">¿Qué pasaría si '+esc(S.chispa)+'?</p><p class="sub">Tres consecuencias en cadena.</p>';
+  ["Primera consecuencia…","Y eso provocaría…","Y entonces…"].forEach((ph,i)=>{ html+='<input type="text" id="ch'+i+'" placeholder="'+ph+'" autocomplete="off" style="margin-bottom:10px">'; });
+  html += '<div class="fila"><button class="btn sec" onclick="guardarChispaLibre()">Guardar ⭐</button><button class="btn prim" onclick="libreChispa()">Otra pregunta →</button></div></div>';
+  app.innerHTML=html;
+}
+function guardarChispaLibre(){
+  const r=[0,1,2].map(i=>document.getElementById("ch"+i).value.trim()).filter(Boolean);
+  if(!r.length){ toast("Escribe al menos una idea"); return; }
+  P.galeria.push({f:hoyStr(),tipo:"¿Qué pasaría si "+S.chispa+"?",txt:r.join(" → ")});
+  guardarP(); toast("Guardado en tu galería ⭐");
+}
+
+/* ------------------ EVOLUCIÓN ------------------ */
+function sparkline(datos, color){
+  if(datos.length<2) return '<p class="sub">Se dibuja al completar 2 o más sesiones.</p>';
+  const W=300,H=70,n=datos.length;
+  const pts=datos.map((v,i)=>((i/(n-1))*(W-10)+5)+","+(H-5-(v/100)*(H-15))).join(" ");
+  return '<svg class="grafica" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+
+    '<polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function pEvolucion(){
+  const h=P.historial;
+  const calcSerie=h.map(x=>x.c);
+  const verbalSerie=h.filter(x=>x.t===1&&x.b!==null).map(x=>x.b);
+  const mateSerie=h.filter(x=>x.t===0&&x.b!==null).map(x=>x.b);
+  const ideasTotal=h.reduce((a,x)=>a+(x.i||0),0);
+  const estrellasLect=Object.values(P.lecturas).reduce((a,x)=>a+(x.estrellas||0),0);
+  const insignias=[["🥉",7,"7 días"],["🥈",30,"30 días"],["🥇",90,"90 días"],["🏆",180,"180 días"]];
+  let html='<button class="volver" onclick="ir(\'inicio\')">‹ Inicio</button><h1>📈 Mi evolución</h1>'+
+    '<div class="statgrid" style="margin-top:12px">'+
+    '<div class="stat"><div class="n">'+P.dias+'/180</div><div class="l">Sesiones</div></div>'+
+    '<div class="stat"><div class="n">'+P.racha+' 🔥</div><div class="l">Racha actual</div></div>'+
+    '<div class="stat"><div class="n">'+ideasTotal+' 💡</div><div class="l">Ideas creadas</div></div>'+
+    '<div class="stat"><div class="n">'+estrellasLect+' ★</div><div class="l">Estrellas de lectura</div></div></div>';
+  html += '<div class="panel"><div class="eyebrow">Insignias</div>';
+  insignias.forEach(x=>{ html+='<span class="insignia'+(P.dias>=x[1]?' ganada':'')+'" title="'+x[2]+'">'+x[0]+'</span>'; });
+  html += '<p class="sub" style="margin:8px 0 0">Se ganan a los 7, 30, 90 y 180 días.</p></div>';
+  html += '<div class="panel"><div class="eyebrow">Cálculo mental · nivel '+P.niveles.calc+' de 3</div>'+sparkline(calcSerie,"#2E9E8F")+'</div>';
+  html += '<div class="panel"><div class="eyebrow">Razonamiento verbal · analogías nivel '+P.niveles.analogias+' de 3</div>'+sparkline(verbalSerie,"#6C4CF1")+'</div>';
+  html += '<div class="panel"><div class="eyebrow">Razonamiento matemático (bloques)</div>'+sparkline(mateSerie,"#E0663C")+'</div>';
+  /* galería */
+  html += '<div class="panel"><div class="eyebrow">⭐ Galería de ideas ('+P.galeria.length+')</div>';
+  if(!P.galeria.length) html += '<p class="sub">Tus ideas favoritas de creatividad aparecerán aquí.</p>';
+  P.galeria.slice(-12).reverse().forEach(g=>{
+    html += '<div class="idea"><span><b style="font-size:13px;color:var(--tinta2)">'+esc(g.tipo)+'</b><br>'+esc(g.txt)+'</span></div>';
+  });
+  html += '</div>';
+  html += '<button class="btn sec" onclick="ir(\'agregar\')">Agregar contenido nuevo 🔄</button>';
+  html += '<button class="btn sec" onclick="ir(\'respaldo\')">Respaldo del avance 🛟</button>';
+  html += '<button class="btn fantasma" onclick="reiniciarTodo()">Borrar todo el progreso</button>';
+  app.innerHTML=html;
+}
+function reiniciarTodo(){
+  if(confirm("¿Borrar TODO el progreso (días, racha, estrellas, galería)? Esto no se puede deshacer.")){
+    P={dias:0,racha:0,ultima:null,niveles:{calc:1,analogias:1},punteros:{},historial:[],lecturas:{},galeria:[]};
+    guardarP(); ir("inicio"); toast("Progreso reiniciado");
+  }
+}
+
+/* ------------------ AGREGAR CONTENIDO (rellenable) ------------------ */
+const PROMPT_RELLENO =
+'Genera contenido nuevo para una app educativa de una niña de 11 años (5°-6° de primaria, México). '+
+'Responde SOLO con un JSON válido, sin texto adicional ni ```. El JSON puede incluir una o varias de estas claves:\n'+
+'"patrones": [{"sec":"2, 4, 8, 16, …","opts":["24","32","20","30"],"ok":1,"exp":"explicación"}]\n'+
+'"problemas": [{"q":"enunciado","resp":42,"exp":"explicación paso a paso"}]\n'+
+'"estimacion": [{"q":"pregunta","opts":["rango1","rango2","rango3","rango4"],"ok":0,"exp":"explicación"}]\n'+
+'"meta": [{"nums":[3,5,8,2],"meta":40,"sol":"5 × 8 × (3 − 2)"}] (la solución DEBE usar los 4 números exactamente una vez, con + − × ÷ y paréntesis, y dar el resultado exacto)\n'+
+'"intruso": [{"items":["a","b","c","d"],"ok":2,"exp":"por qué"}]\n'+
+'"definicion": [{"def":"definición","acepta":["palabra"],"pista":"pista"}]\n'+
+'"palabras": [{"q":"pregunta de sinónimo/antónimo/intensidad","opts":["a","b","c","d"],"ok":1,"exp":"explicación"}]\n'+
+'"analogias1" (concretas), "analogias2" (relacionales) o "analogias3" (abstractas): [{"q":"X es a Y como Z es a…","opts":["a","b","c","d"],"ok":1,"exp":"explicación de la relación"}]\n'+
+'"minitextos": [{"texto":"texto de 2-4 líneas","pregs":[{"q":"pregunta literal","opts":["a","b","c","d"],"ok":0,"exp":"explicación"},{"q":"pregunta inferencial","opts":["a","b","c","d"],"ok":1,"exp":"explicación"}]}] (exactamente 2 preguntas por texto)\n'+
+'"usos": ["un objeto cotidiano"]\n'+
+'"scamper": ["un objeto para rediseñar"]\n'+
+'"quepasaria": ["terminación de: ¿qué pasaría si …?"]\n'+
+'"tres": [["palabra1","palabra2","palabra3"]]\n'+
+'"acertijos": [{"q":"acertijo lateral","pistas":["pista1","pista2"],"sol":"solución y por qué rompe un supuesto"}]\n'+
+'Genera 10 elementos de la categoría que te pida (para "minitextos" bastan 4). Explicaciones claras, tono amable, español de México. Categoría pedida: ';
+function pAgregar(){
+  let html='<button class="volver" onclick="ir(\'evolucion\')">‹ Evolución</button><h1>🔄 Agregar contenido</h1>'+
+    '<p class="sub">Cuando el banco se le haga conocido, rellénalo sin tocar el código:</p>'+
+    '<div class="panel"><b>1.</b> Copia el prompt y pégalo en Claude o ChatGPT, indicando la categoría (patrones, problemas, número meta, intruso, analogías 1/2/3, minitextos, acertijos…).'+
+    '<button class="btn sec" onclick="copiarPrompt()">Copiar prompt 📋</button></div>'+
+    '<div class="panel"><b>2.</b> Pega aquí el JSON que te devuelva y guarda:'+
+    '<textarea id="txtjson" placeholder=\'{"patrones":[…]}\'></textarea>'+
+    '<button class="btn prim" onclick="importarJSON()">Guardar contenido ✓</button>';
+  const claves=Object.keys(extra).filter(k=>Array.isArray(extra[k])&&extra[k].length);
+  if(claves.length){ html+='<div class="feedback info"><b>Contenido extra guardado:</b>'+claves.map(k=>k+" ("+extra[k].length+")").join(" · ")+
+    '</div><button class="btn fantasma" onclick="borrarExtra()">Borrar contenido extra</button>'; }
+  html+='</div>';
+  app.innerHTML=html;
+}
+function copiarPrompt(){
+  const listo=()=>toast("Prompt copiado ✓");
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(PROMPT_RELLENO).then(listo).catch(()=>toast("No se pudo copiar")); }
+  else toast("Copia manualmente el texto");
+}
+function validarMeta(x){
+  if(!Array.isArray(x.nums)||x.nums.length!==4||typeof x.meta!=="number"||!x.sol) return false;
+  if(x.nums.some(n=>typeof n!=="number")) return false;
+  const e=String(x.sol).replace(/×/g,"*").replace(/÷/g,"/").replace(/[−–]/g,"-");
+  let v; try{ v=Function('"use strict";return('+e+')')(); }catch(err){ return false; }
+  if(typeof v!=="number"||isNaN(v)||Math.abs(v-x.meta)>0.001) return false;
+  const usados=(e.match(/\d+/g)||[]).map(Number).sort((a,b)=>a-b);
+  const deben=x.nums.slice().sort((a,b)=>a-b);
+  if(usados.length!==4) return false;
+  for(let i=0;i<4;i++) if(usados[i]!==deben[i]) return false;
+  return true;
+}
+const VALIDA={
+  patrones:x=>x.sec&&Array.isArray(x.opts)&&x.opts.length===4&&x.ok>=0&&x.ok<4&&x.exp,
+  problemas:x=>x.q&&typeof x.resp==="number"&&x.exp,
+  estimacion:x=>x.q&&Array.isArray(x.opts)&&x.opts.length===4&&x.ok>=0&&x.ok<4&&x.exp,
+  meta:validarMeta,
+  intruso:x=>Array.isArray(x.items)&&x.items.length===4&&x.ok>=0&&x.ok<4&&x.exp,
+  definicion:x=>x.def&&Array.isArray(x.acepta)&&x.acepta.length,
+  palabras:x=>x.q&&Array.isArray(x.opts)&&x.opts.length===4&&x.ok>=0&&x.ok<4&&x.exp,
+  analogias1:x=>x.q&&Array.isArray(x.opts)&&x.opts.length===4&&x.ok>=0&&x.ok<4&&x.exp,
+  analogias2:x=>x.q&&Array.isArray(x.opts)&&x.opts.length===4&&x.ok>=0&&x.ok<4&&x.exp,
+  analogias3:x=>x.q&&Array.isArray(x.opts)&&x.opts.length===4&&x.ok>=0&&x.ok<4&&x.exp,
+  minitextos:x=>x.texto&&Array.isArray(x.pregs)&&x.pregs.length===2&&x.pregs.every(p=>p.q&&Array.isArray(p.opts)&&p.opts.length===4&&p.ok>=0&&p.ok<4&&p.exp),
+  usos:x=>typeof x==="string"&&x.length,
+  scamper:x=>typeof x==="string"&&x.length,
+  quepasaria:x=>typeof x==="string"&&x.length,
+  tres:x=>Array.isArray(x)&&x.length===3,
+  acertijos:x=>x.q&&Array.isArray(x.pistas)&&x.sol
+};
+function importarJSON(){
+  let raw=document.getElementById("txtjson").value.trim().replace(/^```json|^```|```$/g,"").trim();
+  let obj;
+  try{ obj=JSON.parse(raw); }catch(e){ toast("El JSON no es válido: revisa comas y llaves"); return; }
+  let agregados=0, rechazados=0;
+  Object.keys(obj).forEach(k=>{
+    if(!VALIDA[k]||!Array.isArray(obj[k])) return;
+    const buenos=obj[k].filter(VALIDA[k]);
+    rechazados += obj[k].length - buenos.length;
+    if(buenos.length){ extra[k]=(extra[k]||[]).concat(buenos); agregados+=buenos.length; }
+  });
+  if(agregados){ guardarExtra(extra); toast("✓ "+agregados+" elementos agregados"+(rechazados?" ("+rechazados+" con formato inválido)":"")); ir("agregar"); }
+  else toast("No se encontró contenido con formato válido");
+}
+function borrarExtra(){
+  if(confirm("¿Borrar todo el contenido extra agregado?")){ extra={}; guardarExtra(extra); ir("agregar"); }
+}
+
+/* ------------------ RESPALDO DEL AVANCE ------------------ */
+function b64e(s){ try{ return btoa(unescape(encodeURIComponent(s))); }catch(e){ return null; } }
+function b64d(s){ try{ return decodeURIComponent(escape(atob(s))); }catch(e){ return null; } }
+function codigoRespaldo(){
+  const c = b64e(JSON.stringify({v:1, P:P, X:extra}));
+  return c ? "EM1-"+c : null;
+}
+function cargarNumeroWA(){ try{ return localStorage.getItem("entrenaMenteWA")||""; }catch(e){ return ""; } }
+function guardarNumeroWA(n){ try{ localStorage.setItem("entrenaMenteWA", n); }catch(e){} }
+function mensajeWA(){
+  const c = codigoRespaldo();
+  return "Hola 👋 Aquí está mi código de avance de Entrena tu Mente 🧠 (día "+P.dias+", racha "+P.racha+" 🔥):\n\n"+c+
+    "\n\nPégalo en la app: Evolución → Respaldo del avance → Restaurar.";
+}
+function enviarPorWhatsApp(){
+  const c = codigoRespaldo();
+  if(!c){ toast("No se pudo generar el código"); return; }
+  const num = cargarNumeroWA().replace(/[^0-9]/g,"");
+  const texto = encodeURIComponent(mensajeWA());
+  const url = num ? ("https://wa.me/"+num+"?text="+texto) : ("https://wa.me/?text="+texto);
+  window.open(url, "_blank");
+}
+function guardarNumWA(){
+  const v = (document.getElementById("txtwa").value||"").trim();
+  guardarNumeroWA(v);
+  toast(v? "Número guardado ✓ Ya no hace falta escribirlo de nuevo" : "Número borrado");
+}
+function copiarRespaldo(){
+  const c = codigoRespaldo();
+  if(!c){ toast("No se pudo generar el código"); return; }
+  const listo = ()=>toast("Código copiado ✓ Pégalo en Notas");
+  if(navigator.clipboard && navigator.clipboard.writeText)
+    navigator.clipboard.writeText(c).then(listo).catch(()=>toast("Selecciona el texto de abajo y cópialo"));
+  else toast("Selecciona el texto de abajo y cópialo");
+}
+function restaurarRespaldo(){
+  let t = (document.getElementById("txtresp").value||"").trim().replace(/\s+/g,"");
+  if(!t){ toast("Pega primero tu código"); return; }
+  if(t.indexOf("EM1-")===0) t = t.slice(4);
+  const j = b64d(t);
+  if(!j){ toast("El código no es válido"); return; }
+  let o; try{ o = JSON.parse(j); }catch(e){ toast("El código está incompleto: cópialo entero"); return; }
+  if(!o || !o.P || typeof o.P.dias !== "number"){ toast("Ese código no es de esta app"); return; }
+  if(!confirm("Se reemplazará el avance actual ("+P.dias+" sesiones) por el del código ("+o.P.dias+" sesiones). ¿Continuar?")) return;
+  P = o.P;
+  P.niveles = P.niveles || {calc:1, analogias:1};
+  P.punteros = P.punteros || {}; P.historial = P.historial || [];
+  P.lecturas = P.lecturas || {}; P.galeria = P.galeria || [];
+  guardarP();
+  if(o.X){ extra = o.X; guardarExtra(extra); }
+  ir("evolucion"); toast("Avance restaurado ✓");
+}
+function pRespaldo(){
+  const c = codigoRespaldo() || "";
+  const numGuardado = cargarNumeroWA();
+  let html = '<button class="volver" onclick="ir(\'evolucion\')">‹ Evolución</button><h1>🛟 Respaldo del avance</h1>';
+  if(AVISO) html += '<div class="feedback mal"><b>⚠️ Aquí el avance no se está guardando solo</b>'+esc(TEXTO_AVISO[AVISO])+'</div>';
+  html += '<div class="panel"><div class="eyebrow">📲 Enviar por WhatsApp</div>'+
+    '<p style="margin:0 0 10px">'+(numGuardado?'Se enviará a este número guardado:':'Guarda el número una vez (con código de país, sin espacios) y ya no lo vuelvas a escribir:')+'</p>'+
+    '<input type="text" id="txtwa" placeholder="5219991234567" value="'+esc(numGuardado)+'" inputmode="numeric" autocomplete="off">'+
+    '<div class="fila" style="margin-top:10px">'+
+      '<button class="btn sec" style="margin-top:0" onclick="guardarNumWA()">Guardar número</button>'+
+      '<button class="btn prim" style="margin-top:0" onclick="enviarPorWhatsApp()">Enviar código 📲</button></div>'+
+    '<p class="sub" style="margin:10px 0 0">Si dejas el número vacío, WhatsApp te dejará elegir el contacto al enviar.</p></div>';
+  html += '<div class="panel"><div class="eyebrow">Código de respaldo (alternativa)</div>'+
+    '<p style="margin:0 0 10px">Cópialo y pégalo en la app Notas si prefieres no usar WhatsApp.</p>'+
+    '<button class="btn sec" style="margin-top:0" onclick="copiarRespaldo()">Copiar mi código 📋</button>'+
+    '<textarea readonly style="margin-top:10px;font-size:12px;min-height:70px" onclick="this.select()">'+esc(c)+'</textarea></div>';
+  html += '<div class="panel"><div class="eyebrow">Restaurar</div>'+
+    '<p style="margin:0 0 10px">Pega aquí un código recibido (de WhatsApp o Notas):</p>'+
+    '<textarea id="txtresp" placeholder="EM1-…"></textarea>'+
+    '<button class="btn sec" onclick="restaurarRespaldo()">Restaurar avance ✓</button></div>';
+  html += '<div class="panel"><div class="eyebrow">Nota sobre el archivo en línea</div>'+
+    '<p style="margin:0">Si esta app vive en una dirección <b>https://</b> (como GitHub Pages), el avance ya se guarda solo en este teléfono; el respaldo es solo para pasar el avance a otro dispositivo o mandarlo por WhatsApp.</p></div>';
+  app.innerHTML = html;
+}
+
+/* ------------------ MÓDULO DE LECTURA ------------------ */
+let L=null;
+function pLectNiveles(){
+  let html='<button class="volver" onclick="ir(\'inicio\')">‹ Inicio</button><h1>📖 Lectura</h1><p class="sub">Gana estrellas: 3 = todo perfecto.</p><div style="margin-top:6px">';
+  NIVELES_LECTURA.forEach(n=>{
+    let tot=0; n.lecturas.forEach(l=>tot+=(P.lecturas[l.id]?.estrellas||0));
+    html += '<button class="mod" onclick="ir(\'lectNivel\',{nid:\''+n.id+'\'})"><div class="badge" style="background:var(--lect)">'+n.etiqueta+'</div>'+
+      '<div class="info"><b>'+esc(n.nombre)+'</b><span>'+esc(n.desc)+'</span></div><span class="est">★ '+tot+'/'+(n.lecturas.length*3)+'</span></button>';
+  });
+  app.innerHTML=html+'</div>';
+}
+function pLectNivel(){
+  const n=NIVELES_LECTURA.find(x=>x.id===vista.nid);
+  let html='<button class="volver" onclick="ir(\'lecturaNiveles\')">‹ Niveles</button><h1>'+esc(n.nombre)+'</h1><div style="margin-top:12px">';
+  n.lecturas.forEach(l=>{
+    const p=P.lecturas[l.id];
+    html += '<button class="lectura-item" onclick="lectIniciar(\''+n.id+'\',\''+l.id+'\')"><span><b>'+esc(l.titulo)+'</b><small>'+esc(l.tipo)+' · '+l.preguntas.length+' preguntas</small></span>'+pintaEstrellas(p?p.estrellas:0)+'</button>';
+  });
+  app.innerHTML=html+'</div>';
+}
+function lectIniciar(nid,lid){
+  const n=NIVELES_LECTURA.find(x=>x.id===nid);
+  L={nivel:n, lectura:n.lecturas.find(x=>x.id===lid), idx:-1, aciertos:0, respondida:false, eleccion:null, verGlosario:false};
+  vista={p:"lect"}; render();
+}
+function pLect(){
+  const lec=L.lectura;
+  if(L.idx===-1){
+    let html='<button class="volver" onclick="ir(\'lectNivel\',{nid:\''+L.nivel.id+'\'})">‹ Lecturas</button>'+
+      '<div class="panel texto"><div class="eyebrow">'+esc(lec.tipo)+'</div><h2 class="titulo-lectura">'+esc(lec.titulo)+'</h2>';
+    lec.parrafos.forEach(p=>html+='<p>'+esc(p)+'</p>');
+    html+='</div>';
+    if(lec.glosario&&lec.glosario.length){
+      if(L.verGlosario){ html+='<div class="panel"><div class="eyebrow">Palabras clave</div><dl class="glosario">';
+        lec.glosario.forEach(g=>html+='<dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+'</dd>'); html+='</dl></div>'; }
+      else html+='<button class="btn sec" onclick="L.verGlosario=true;render()">Ver palabras clave 🔎</button>';
+    }
+    html+='<button class="btn prim" onclick="L.idx=0;render();window.scrollTo(0,0)">Ya leí, ¡a las preguntas! →</button>';
+    app.innerHTML=html; return;
+  }
+  if(L.idx>=lec.preguntas.length){ /* resultado */
+    const total=lec.preguntas.length, pct=Math.round(L.aciertos/total*100), est=estrellasDe(pct);
+    const prev=P.lecturas[lec.id]||{estrellas:0,mejores:0};
+    P.lecturas[lec.id]={estrellas:Math.max(prev.estrellas,est),mejores:Math.max(prev.mejores,L.aciertos)};
+    guardarP();
+    const cara=est===3?"🏆":est===2?"🌟":est===1?"💪":"📖";
+    app.innerHTML='<div class="panel" style="text-align:center;padding:26px 18px"><div style="font-size:52px">'+cara+'</div>'+
+      '<h2>'+L.aciertos+' de '+total+' aciertos</h2>'+pintaEstrellas(est)+
+      '<button class="btn prim" onclick="lectIniciar(\''+L.nivel.id+'\',\''+lec.id+'\')">Reintentar</button>'+
+      '<button class="btn sec" onclick="ir(\'lectNivel\',{nid:\''+L.nivel.id+'\'})">Otra lectura</button></div>';
+    return;
+  }
+  const Pq=lec.preguntas[L.idx];
+  let html='<button class="volver" onclick="L.idx=-1;render()">‹ Volver al texto</button><div class="progreso">';
+  lec.preguntas.forEach((_,i)=>html+='<div class="punto '+(i<L.idx?'hecho':i===L.idx?'actual':'')+'"></div>');
+  html+='</div><div class="panel"><p class="pregunta">'+esc(Pq.q)+'</p>';
+  Pq.opts.forEach((o,i)=>{
+    let cls="opcion";
+    if(L.respondida){ if(i===Pq.ok)cls+=" correcta"; else if(i===L.eleccion)cls+=" incorrecta"; else cls+=" apagada"; }
+    html+='<button class="'+cls+'" onclick="lectResp('+i+')">'+esc(o)+'</button>';
+  });
+  if(L.respondida){
+    const bien=L.eleccion===Pq.ok;
+    if(bien) html+='<div class="feedback bien"><b>✅ ¡Correcto!</b>'+esc(Pq.exp)+'</div>';
+    else{
+      const pq=(Pq.why&&Pq.why[L.eleccion])?Pq.why[L.eleccion]:"Revisa el texto: la pista está ahí.";
+      html+='<div class="feedback mal"><b>Todavía no 🤏</b><div><b style="display:inline">Tu opción:</b> '+esc(pq)+'</div>'+
+        '<div class="exp"><b style="display:inline">La correcta era:</b> «'+esc(Pq.opts[Pq.ok])+'». '+esc(Pq.exp)+'</div></div>';
+    }
+    html+='<div class="fila"><button class="btn sec" onclick="lectCopiar()">Copiar duda 📋</button>'+
+      '<button class="btn prim" onclick="lectSig()">'+(L.idx===lec.preguntas.length-1?'Ver resultado':'Siguiente →')+'</button></div>';
+  }
+  html+='</div>';
+  app.innerHTML=html; window.scrollTo(0,0);
+}
+function lectResp(i){ if(L.respondida)return; L.respondida=true; L.eleccion=i; if(i===L.lectura.preguntas[L.idx].ok)L.aciertos++; render(); }
+function lectSig(){ L.idx++; L.respondida=false; L.eleccion=null; render(); }
+function lectCopiar(){
+  const lec=L.lectura, Pq=lec.preguntas[L.idx];
+  const texto="Hola, tengo 11 años y estoy practicando comprensión lectora. Leí este texto:\n\n«"+lec.parrafos.join(" ")+
+    "»\n\nLa pregunta es: "+Pq.q+"\nOpciones: "+Pq.opts.map((o,i)=>String.fromCharCode(65+i)+") "+o).join(" · ")+
+    "\nYo respondí: «"+Pq.opts[L.eleccion]+"» y la correcta era: «"+Pq.opts[Pq.ok]+"».\n¿Me lo explicas con otras palabras y un ejemplo parecido?";
+  const listo=()=>toast("Copiado ✓ Pégalo en Claude o ChatGPT");
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(texto).then(listo).catch(()=>toast("No se pudo copiar")); }
+  else toast("No se pudo copiar");
+}
+
+/* ------------------ RENDER ------------------ */
+function render(){
+  const p=vista.p;
+  if(p==="inicio") pInicio();
+  else if(p==="calc") pCalc();
+  else if(p==="bloque") pBloque();
+  else if(p==="chispa") pChispa();
+  else if(p==="chispaLibre") pChispaLibre();
+  else if(p==="fin") pFin();
+  else if(p==="mateMenu") pMateMenu();
+  else if(p==="verbalMenu") pVerbalMenu();
+  else if(p==="creaMenu") pCreaMenu();
+  else if(p==="evolucion") pEvolucion();
+  else if(p==="agregar") pAgregar();
+  else if(p==="respaldo") pRespaldo();
+  else if(p==="lecturaNiveles") pLectNiveles();
+  else if(p==="lectNivel") pLectNivel();
+  else if(p==="lect") pLect();
+}
+render();
+</script>
+</body>
+</html>
